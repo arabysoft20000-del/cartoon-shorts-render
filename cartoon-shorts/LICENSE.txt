@@ -1,0 +1,21 @@
+CARTOON SHORTS LICENCE
+Copyright (c) 2026 Caffeinated AI Studio. All rights reserved, except for what is allowed below.
+
+"The skill" means everything in this folder: the engine, the characters, the sets, the templates, the example films, the scripts and the texts.
+
+WHAT YOU CAN DO
+- Use the skill yourself, on your own computers, for as long as you like.
+- Change it for your own use.
+- Use the videos and pictures you make with it for anything you want, commercial use included: publish them, monetise them, sell them. No credit needed.
+
+WHAT IS NOT ALLOWED
+- Giving away, sharing, publishing or uploading the skill for others, whole or in part, changed or unchanged.
+- Selling, reselling, renting or sublicensing the skill, or putting it into another product, course, bundle or service.
+- Removing this licence from the skill.
+
+If somebody you know would like the skill, send them to Caffeinated AI Studio on Skool, so they can get their own copy.
+
+If you break these rules, your right to use the skill ends.
+
+FONTS
+The fonts in engine/assets/fonts are not covered by this licence. They belong to their makers and stay under the SIL Open Font License 1.1, printed in engine/assets/fonts/LICENSES.txt.

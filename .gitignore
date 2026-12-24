@@ -1,0 +1,7 @@
+# build artifacts and renders
+films/out/
+out/
+chunks/
+cartoon-shorts/engine/build/
+*.mp4
+!films/*.mp4

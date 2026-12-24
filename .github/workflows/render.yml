@@ -1,0 +1,197 @@
+name: render-film
+
+on:
+  push:
+    branches: [main]
+    paths-ignore: ["**.md"]
+  workflow_dispatch:
+    inputs:
+      scene:
+        description: "Scene file path inside the repo"
+        default: "films/test_film.cpp"
+        required: true
+      half:
+        description: "Half-size preview (540x960) instead of full size (1080x1920)"
+        type: boolean
+        default: false
+      chunks:
+        description: "Parallel chunks (1 to 20)"
+        default: "20"
+        required: false
+      voice:
+        description: "Optional voice file path inside the repo (mp3/wav)"
+        default: ""
+        required: false
+
+permissions:
+  contents: read
+
+concurrency:
+  group: render-${{ github.ref }}-${{ inputs.scene || 'default' }}
+  cancel-in-progress: true
+
+env:
+  EGL_PLATFORM: surfaceless
+  SCENE: ${{ inputs.scene || 'films/test_film.cpp' }}
+  HALF: ${{ inputs.half || 'false' }}
+  CHUNKS: ${{ inputs.chunks || '20' }}
+  VOICE: ${{ inputs.voice || '' }}
+  FPS: 30
+
+jobs:
+  prepare:
+    name: build scene
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    outputs:
+      binary: ${{ steps.plan.outputs.binary }}
+      scene_name: ${{ steps.plan.outputs.scene_name }}
+      total_frames: ${{ steps.plan.outputs.total_frames }}
+      total_seconds: ${{ steps.plan.outputs.total_seconds }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq clang libegl-dev libopengl-dev zlib1g-dev libegl1 libegl-mesa0 libgl1-mesa-dri
+
+      - name: Cache engine objects
+        uses: actions/cache@v4
+        with:
+          path: cartoon-shorts/engine/build
+          key: cs-engine-${{ runner.os }}-${{ hashFiles('cartoon-shorts/engine/src/**', 'cartoon-shorts/engine/assets/**') }}
+
+      - name: Build engine and scene
+        run: python3 cartoon-shorts/scripts/short.py shots "$SCENE"
+
+      - name: Plan frames
+        id: plan
+        run: python3 scripts/plan.py "$SCENE" "$CHUNKS" "$FPS" >> "$GITHUB_OUTPUT"
+
+      - name: Upload scene binary
+        uses: actions/upload-artifact@v4
+        with:
+          name: scene-bin
+          path: films/out/.build/
+          if-no-files-found: error
+          retention-days: 3
+
+  render:
+    name: chunk ${{ matrix.chunk }}
+    needs: prepare
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        chunk: [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14, 15, 16, 17, 18, 19]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install runtime dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libgl1
+          ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264
+
+      - name: Download scene binary
+        uses: actions/download-artifact@v4
+        with:
+          name: scene-bin
+          path: films/out/.build
+
+      - name: Render chunk ${{ matrix.chunk }}
+        env:
+          CHUNK: ${{ matrix.chunk }}
+          BIN_REL: ${{ needs.prepare.outputs.binary }}
+          SCENE_NAME: ${{ needs.prepare.outputs.scene_name }}
+          TOTAL: ${{ needs.prepare.outputs.total_frames }}
+        run: |
+          set -euo pipefail
+          if [ "$CHUNK" -ge "$CHUNKS" ]; then
+            echo "chunk $CHUNK is beyond CHUNKS=$CHUNKS, nothing to do"
+            exit 0
+          fi
+          START=$(( TOTAL * CHUNK / CHUNKS ))
+          END=$(( TOTAL * (CHUNK + 1) / CHUNKS ))
+          if [ "$END" -le "$START" ]; then
+            echo "chunk $CHUNK has no frames (TOTAL=$TOTAL), skipping"
+            exit 0
+          fi
+          ROOT="$PWD"
+          BIN="$ROOT/$BIN_REL"
+          chmod +x "$BIN"
+          OUT=$(printf "%s/chunks/chunk_%02d.mp4" "$ROOT" "$CHUNK")
+          mkdir -p "$ROOT/chunks"
+          FROM=$(python3 -c "print(f'{$START/$FPS:.6f}')")
+          TO=$(python3 -c "print(f'{$END/$FPS:.6f}')")
+          ARGS=(video "$SCENE_NAME" "$OUT" --from "$FROM" --to "$TO")
+          if [ "$HALF" = "true" ]; then ARGS+=(--half); fi
+          echo "chunk $CHUNK: frames $START..$END ($FROM s .. $TO s)"
+          export RK_ROOT="$ROOT/cartoon-shorts/engine"
+          cd "$ROOT/cartoon-shorts/engine"
+          T0=$(date +%s)
+          "$BIN" "${ARGS[@]}"
+          echo "chunk $CHUNK rendered in $(( $(date +%s) - T0 ))s"
+          ls -la "$OUT"
+
+      - name: Upload chunk
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: chunk-${{ matrix.chunk }}
+          path: chunks/chunk_*.mp4
+          if-no-files-found: ignore
+          retention-days: 1
+
+  join:
+    name: join film
+    needs: [prepare, render]
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Download chunks
+        uses: actions/download-artifact@v4
+        with:
+          pattern: chunk-*
+          merge-multiple: true
+          path: chunks
+
+      - name: Join chunks into the film
+        env:
+          TOTAL: ${{ needs.prepare.outputs.total_frames }}
+        run: |
+          set -euo pipefail
+          shopt -s nullglob
+          files=(chunks/chunk_*.mp4)
+          echo "found ${#files[@]} chunk file(s)"
+          if [ "${#files[@]}" -eq 0 ]; then echo "no chunks were rendered"; exit 1; fi
+          : > chunks/list.txt
+          for f in "${files[@]}"; do
+            printf "file '%s'\n" "$PWD/$f" >> chunks/list.txt
+          done
+          mkdir -p out
+          STEM=$(basename "$SCENE" .cpp)
+          if [ "$HALF" = "true" ]; then OUT="out/${STEM}_preview.mp4"; else OUT="out/${STEM}.mp4"; fi
+          ffmpeg -v error -y -f concat -safe 0 -i chunks/list.txt -c copy -movflags +faststart out/silent.mp4
+          if [ -n "$VOICE" ]; then
+            FILM=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/silent.mp4)
+            ffmpeg -v error -y -i out/silent.mp4 -i "$VOICE" -map 0:v -map 1:a:0 -c:v copy -c:a aac -b:a 192k -af apad -t "$FILM" -movflags +faststart "$OUT"
+          else
+            mv out/silent.mp4 "$OUT"
+          fi
+          ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,nb_read_frames:format=duration,size -of default=nw=1 "$OUT"
+          GOT=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
+          echo "expected $TOTAL frames, got $GOT frames"
+          if [ "$GOT" != "$TOTAL" ]; then echo "frame count mismatch"; exit 1; fi
+
+      - name: Upload final film
+        uses: actions/upload-artifact@v4
+        with:
+          name: final-film
+          path: out/*.mp4
+          if-no-files-found: error
+          retention-days: 14
