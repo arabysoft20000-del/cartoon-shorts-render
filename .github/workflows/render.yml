@@ -54,7 +54,7 @@ jobs:
       - name: Install build dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq clang libegl-dev libopengl-dev zlib1g-dev libegl1 libegl-mesa0 libgl1-mesa-dri
+          sudo apt-get install -y -qq --no-install-recommends clang libegl-dev libopengl-dev zlib1g-dev libegl1 libegl-mesa0 libgl1-mesa-dri ffmpeg
 
       - name: Cache engine objects
         uses: actions/cache@v4
@@ -74,6 +74,7 @@ jobs:
         with:
           name: scene-bin
           path: films/out/.build/
+          include-hidden-files: true
           if-no-files-found: error
           retention-days: 3
 
@@ -92,7 +93,7 @@ jobs:
       - name: Install runtime dependencies
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq libegl1 libegl-mesa0 libgl1-mesa-dri libgl1
+          sudo apt-get install -y -qq --no-install-recommends libegl1 libegl-mesa0 libopengl0 libgl1-mesa-dri libgl1 ffmpeg
           ffmpeg -hide_banner -encoders 2>/dev/null | grep -q libx264
 
       - name: Download scene binary
@@ -152,6 +153,11 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+
+      - name: Install ffmpeg
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg
 
       - name: Download chunks
         uses: actions/download-artifact@v4
