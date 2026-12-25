@@ -183,6 +183,11 @@ jobs:
           STEM=$(basename "$SCENE" .cpp)
           if [ "$HALF" = "true" ]; then OUT="out/${STEM}_preview.mp4"; else OUT="out/${STEM}.mp4"; fi
           ffmpeg -v error -y -f concat -safe 0 -i chunks/list.txt -c copy -movflags +faststart out/silent.mp4
+          if [ -f "films/${STEM}.ass" ]; then
+            echo "burning captions from films/${STEM}.ass"
+            ffmpeg -v error -y -i out/silent.mp4 -vf "subtitles=films/${STEM}.ass:fontsdir=films" -c:v libx264 -preset medium -crf 17 -pix_fmt yuv420p -an -movflags +faststart out/burned.mp4
+            mv out/burned.mp4 out/silent.mp4
+          fi
           if [ -n "$VOICE" ]; then
             FILM=$(ffprobe -v error -show_entries format=duration -of csv=p=0 out/silent.mp4)
             ffmpeg -v error -y -i out/silent.mp4 -i "$VOICE" -map 0:v -map 1:a:0 -c:v copy -c:a aac -b:a 192k -af apad -t "$FILM" -movflags +faststart "$OUT"
