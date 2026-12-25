@@ -1,31 +1,35 @@
-# cartoon-shorts-render (private)
+# Cartoon Shorts
 
-Renders [Cartoon Shorts](../cartoon-shorts) films on GitHub Actions: the film is
-split into up to 20 frame-aligned chunks rendered in parallel, then joined
-losslessly with `ffmpeg -c copy`.
+A skill for Claude Code that makes animated vertical Shorts. You describe the scene, Claude directs it, and the C++ engine in this folder renders the video.
 
-## Run
+## Set it up
 
-- Push to `main`, or run the **render-film** workflow manually (Actions tab or
-  `gh workflow run render-film.yml`).
-- Inputs (workflow_dispatch): `scene` (default `films/test_film.cpp`), `half`
-  (540x960 preview), `chunks` (1–20, default 20), `voice` (optional audio file
-  path inside the repo).
-- The finished video is the `final-film` artifact of the run
-  (`out/<scene>.mp4` or `out/<scene>_preview.mp4`).
+1. Put the folder `cartoon-shorts` into `~/.claude/skills/`.
+2. Start Claude Code in the folder where your films should go.
+3. Say: "Check whether everything for cartoon shorts is installed."
 
-```bash
-gh workflow run render-film.yml -f scene=films/test_film.cpp -f half=false -f chunks=20
-gh run watch
-gh run download <run-id> -n final-film -D out
-```
+It needs Python 3.9 or newer, a C++20 compiler, FFmpeg with x264, and graphics with OpenGL 4.1. The check tells you what is missing and how to get it.
 
-## Layout
+## Make a film
 
-| Path | What |
+Say what should happen, for example:
+
+- "Make a short: Ivy waits at a bus stop in the rain, hears something, turns round and gets the shock of her life."
+- "Leo drives through the city, very pleased with himself, until he sees something on the road."
+- "Make the pause before her reaction longer." "Let it snow." "Closer on his face at the end."
+
+Claude shows you pictures first, then a small preview, then the finished film: 1080 x 1920, 30 frames a second. You can hand over a voice recording and it goes under the film.
+
+## What is inside
+
+| Folder | |
 |---|---|
-| `cartoon-shorts/` | the skill (engine, scripts, fonts, references) |
-| `films/` | scene `.cpp` files and their `_timing.txt` |
-| `scripts/plan.py` | reads shot times from the built engine and prints chunk plan |
+| `LICENSE.txt` | what you can do with the skill |
+| `SKILL.md`, `reference/` | how Claude works with it; pictures of all faces, poses and people |
+| `templates/`, `cookbook/`, `films/` | small and finished scenes |
+| `scripts/short.py` | the one command behind everything |
+| `engine/` | the engine: light, people, street, cars, air, and the fonts with their licence |
 
-The repository is private; the skill licence does not allow publishing it.
+## Licence
+
+The skill is for your own use. The videos you make with it are yours to publish, monetise and sell. Please don't share, give away or resell the skill itself, whole or in part. The full text is in `LICENSE.txt`; the fonts keep their own licence (SIL OFL 1.1).
