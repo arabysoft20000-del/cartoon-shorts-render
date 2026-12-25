@@ -1,6 +1,6 @@
 signal 2.0 1
 aus 1.8 1
-confused 2.3 1
+suspicious 2.3 1
 listen 2.0 1
 whisper 1.9 1
 blink 2.5 1

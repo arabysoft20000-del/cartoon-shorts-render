@@ -61,7 +61,7 @@ std::shared_ptr<World> ausShot() {
   w->camera = cameraPath({{.t = 0, .p = {-6, 2, 5}, .look = vec3{0, 2, 0}, .fov = 60}});
   return w;
 }
-std::shared_ptr<World> confusedShot() {
+std::shared_ptr<World> suspiciousShot() {
   auto w = kitchenStage();
   auto g = person(*w, "gus", {1, WALK_Y, -3}, PI);
   g->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "think"});
@@ -275,7 +275,7 @@ std::shared_ptr<World> shoutShot() {
 
 RK_SCENE(signal) {
   Film f = joinShots({
-    {"signal", 2.0, signalShot}, {"aus", 1.8, ausShot}, {"suspicious", 2.3, confusedShot},
+    {"signal", 2.0, signalShot}, {"aus", 1.8, ausShot}, {"suspicious", 2.3, suspiciousShot},
     {"listen", 2.0, listenShot}, {"whisper", 1.9, whisperShot}, {"blink", 2.5, blinkShot},
     {"rare", 2.4, rareShot}, {"slap", 2.0, slapShot}, {"lightning", 2.5, lightningShot},
     {"focus", 2.0, focusShot}, {"near", 2.0, nearShot}, {"close", 2.3, closeShot},
