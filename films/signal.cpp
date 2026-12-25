@@ -56,7 +56,7 @@ std::shared_ptr<World> signalShot() {
 std::shared_ptr<World> ausShot() {
   auto w = desertStage();
   auto g = person(*w, "gus", {1, WALK_Y, 1}, PI);
-  g->key({.t = 0, .dur = 0, .face = "confused", .pose = "think"});
+  g->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "think"});
   g->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {-6, 2, 5}, .look = vec3{0, 2, 0}, .fov = 60}});
   return w;
@@ -64,7 +64,7 @@ std::shared_ptr<World> ausShot() {
 std::shared_ptr<World> confusedShot() {
   auto w = kitchenStage();
   auto g = person(*w, "gus", {1, WALK_Y, -3}, PI);
-  g->key({.t = 0, .dur = 0, .face = "confused", .pose = "think"});
+  g->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "think"});
   g->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {0, 1.5, -1}, .look = vec3{0, 1.2, -3}, .fov = 65}});
   return w;
@@ -107,7 +107,7 @@ std::shared_ptr<World> lightningShot() {
   auto w = kitchenStage();
   auto g = person(*w, "gus", {1, WALK_Y, -3}, PI);
   g->key({.t = 0, .dur = 0, .face = "stern", .pose = "point"});
-  g->key({.t = 1.0, .dur = 0.15, .face = "confused", .pose = "slump"});
+  g->key({.t = 1.0, .dur = 0.15, .face = "suspicious", .pose = "slump"});
   g->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {0.5, 1.5, -1}, .look = vec3{0, 1.2, -3}, .fov = 68, .creep = 0.1}});
   return w;
@@ -172,7 +172,7 @@ std::shared_ptr<World> heatShot() {
   auto w = kitchenStage();
   auto g = person(*w, "gus", {1, WALK_Y, -3}, PI);
   g->key({.t = 0, .dur = 0, .face = "stern", .pose = "handOnHip"});
-  g->key({.t = 1.0, .dur = 0.15, .face = "confused", .pose = "shrug"});
+  g->key({.t = 1.0, .dur = 0.15, .face = "suspicious", .pose = "shrug"});
   g->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {0.5, 1.5, -1.5}, .look = vec3{1, 1.2, -3}, .fov = 68, .creep = 0.1}});
   return w;
@@ -275,7 +275,7 @@ std::shared_ptr<World> shoutShot() {
 
 RK_SCENE(signal) {
   Film f = joinShots({
-    {"signal", 2.0, signalShot}, {"aus", 1.8, ausShot}, {"confused", 2.3, confusedShot},
+    {"signal", 2.0, signalShot}, {"aus", 1.8, ausShot}, {"suspicious", 2.3, confusedShot},
     {"listen", 2.0, listenShot}, {"whisper", 1.9, whisperShot}, {"blink", 2.5, blinkShot},
     {"rare", 2.4, rareShot}, {"slap", 2.0, slapShot}, {"lightning", 2.5, lightningShot},
     {"focus", 2.0, focusShot}, {"near", 2.0, nearShot}, {"close", 2.3, closeShot},
