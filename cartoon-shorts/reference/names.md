@@ -2,7 +2,7 @@
 
 Anything else stops the scene with a message. Pictures: `faces.jpg`, `poses.jpg`, `cast.jpg` in this folder.
 
-- **people**: gus, ivy, leo, max
+- **people**: gus, ivy, leo, max, plus 100 library characters `c01_pilot_captain` ... `c100_commuter_man` (short alias without the `cNN_` prefix works too, e.g. `pilot_captain`, `nurse_head`, `pirate_captain`). Full list with looks: `cast_library.md`
 - **faces**: angry, asleep, cheerful, content, dazed, deadpan, drive, glance, grin, happy, laugh, mean, nervous, nervousPeak, notice, panic, relieved, sad, shock, smug, spot, stern, surprised, surprisedL, suspicious, talk, terror, tired, wince, wink
 - **poses, standing**: armsUp, brace, cling, duck, flyBack, handOnHip, hipsHands, holdPhone, hug, hugLow, pockets, point, relaxed, seesIt, shrug, sitFloor, slideSit, slump, stand, star, stepIn, strut, think, tuck, wave, wobbly
 - **poses, seated in a car**: drive, driveFront, driveFrontTense, driveL, driveLReach, driveLTen, driveR, driveROne, slammed

@@ -63,7 +63,7 @@ RK_SCENE(my_film) { return joinShots({{"react", 2.5, reactShot}}); }   // name o
 - Metres, y up, seconds. Everything is a function of the time `t`: no counters, no state from frame to frame. Frames are drawn in any order.
 - Fields in `{.a = , .b = }` must stand in the order of the header. The compiler says "out of order" otherwise.
 - Every `Actor` goes through `w->keep(...)`, its `node` into the world (or into the car), and gets `live(*w)` after the last key. Something that a `tick` changes is kept alive the same way or captured as a shared pointer.
-- Names of faces, poses, looks, places and people: `reference/names.md`, with pictures in `reference/faces.jpg`, `poses.jpg`, `cast.jpg`. Look at the pictures when you choose.
+- Names of faces, poses, looks, places and people: `reference/names.md`, with pictures in `reference/faces.jpg`, `poses.jpg`, `cast.jpg`. Look at the pictures when you choose. Besides `max`, `ivy`, `gus` and `leo` there are 100 library people (`c01_pilot_captain` ... `c100_commuter_man`, aliases like `nurse_head` or `pirate_captain`): see `reference/cast_library.md`.
 - Functions: `reference/api.md`. Fields of a struct: the header it names, in `engine/src/`. Do not guess a field; the headers are short.
 - Working examples for talk, two people, a story in fog, rain at night, a landscape, a room, a flash, a shockwave, camera moves: `reference/cookbook.md`, picture `reference/cookbook.jpg`. Finished films: `films/`.
 - Never change files in `engine/`. A new prop or a new place belongs into the scene file (or into `my_film_props.cpp` next to it: every file that starts with the film's name is built with it).

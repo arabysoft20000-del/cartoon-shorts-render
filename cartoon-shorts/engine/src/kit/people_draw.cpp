@@ -111,6 +111,7 @@ static void drawHead(Canvas& c, const Cast& who, const Fig& f, const Light& L) {
     FaceView v; v.yaw = f.s.yaw; v.pitch = f.s.pitch; v.eyeX = who.eyeX; v.eyeY = who.eyeY; v.eyeS = who.eyeS; v.browY = who.browY; v.browTop = who.browTop; v.mouthY = who.mouthY; v.gaze = f.gaze; v.blink = f.blink; v.sweat = f.sweat; v.sweatSize = f.sweatSize; v.glassesAt = f.glasses; v.time = f.time; v.bold = f.bold; v.glasses = who.glasses; v.skin = L.skin; v.lift = std::fabs(f.hairLag) * -0.12; v.shades = f.shades; v.glint = f.glint; v.slam = f.slam; v.shadesHere = f.inHand <= 0;
     Face face = f.face; face.browL.y -= f.browL; face.browR.y -= f.browR; drawFace(c, face, v);
     if (who.extra) who.extra(c, f.s.yaw, f.s.pitch);
+    if (who.hat && f.hat <= 0) who.hat(c, f.s.yaw, f.s.pitch, L);
     if (f.hat > 0) drawHat(c, f.s.yaw, L);
   });
 }
@@ -169,6 +170,7 @@ static void drawBody(Canvas& c, const Cast& who, const Fig& f, const Light& L) {
     auto outline = [&] { bodyPath(c, b); paint(c, bothInk(ink, ink, 2 * THIN * b.t / 5.6)); };
     thickness(c, inkSide(L, f.wall), f.s.lean, outline); outline(); bodyPath(c, b); paint(c, fillInk(Rgba(b.col)));
     bodyPath(c, b); clipped(c, [&] { if (who.outfit) who.outfit(c, b, f.s.bodyYaw); shadeBody(c, b, L, f.s.lean); if (f.belt) beltOnBody(c, b, f.beltDir); });
+    if (who.skirt) who.skirt(c, b, f.s.bodyYaw);
   });
 }
 

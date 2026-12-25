@@ -120,6 +120,7 @@ static const std::map<std::string, Cast>& cast() {
     { Cast c; c.name = "ivy"; c.body = {.wt = 48, .wm = 62, .wb = 76, .h = 236, .cr = 0.8, .ch = 0.08, .col = "#e8625a"}; c.hair = bob(); c.legs = 210; c.outfit = coralCoat; c.extra = earrings; c.eyeY = 2; c.browTop = -33; add(c); }
     { Cast c; c.name = "gus"; c.body = {.wt = 60, .wm = 80, .wb = 84, .h = 190, .cr = 0.64, .ch = 0.18, .col = "#dfa632"}; c.legs = 226; c.h = 0.94; c.cut = {{{1.9, -28}, {2.6, -15}, {1.2, -25}, {1.8, 27}, {0.9, -20}}}; c.outfit = cardigan; c.extra = [](Canvas& k, double y, double p) { tufts(k, y, p); moustache(k, y, p); }; c.mouthY = 11; c.browY = -4; add(c); }
     { Cast c; c.name = "leo"; c.body = {.wt = 58, .wm = 64, .wb = 66, .h = 186, .col = "#f3ead8"}; c.hair = curls(); c.legs = 260; c.cut = {{{2.2, 3}, {2.0, 20}, {1.6, 8}, {1.4, -30}, {0.8, 4}}}; c.outfit = stripedShirt; add(c); }
+    for (auto& q : libraryCasts()) if (!m.count(q.first)) m[q.first] = q.second;
     return m;
   }();
   return lib;

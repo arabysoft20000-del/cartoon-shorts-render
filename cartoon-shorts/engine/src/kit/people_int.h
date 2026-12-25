@@ -75,17 +75,21 @@ struct Hair {
 };
 struct Body { double wt = 55, wm = 62, wb = 64, h = 184, t = 5.6, cr = 0.6, ch = 0.16; std::string col = "#888888"; double flap = 0, ripple = 0; };  // flap, ripple: the hem swings to one side / waves, units. half widths at shoulder, middle, hip; height; outline; how round the bottom is
 struct Fig;
+struct Light;
 /** No head is a circle: flat stretches and soft corners, as if cut out with scissors. Wobbles of 2 to 6 waves round the head: strength in % of the radius, place in degrees (measured on 26 large heads: 1.6, 1.7, 1.4, 1.6, 0.9 %). */
 struct HeadCut { double k[5][2] = {{1.6, 20}, {1.9, -14}, {1.5, 38}, {1.7, 12}, {0.9, -8}}; };
 struct Cast {
   std::string name; Body body; Hair hair; Glasses glasses; double legs = 225, h = 1, eyeX = 28, eyeY = 0, eyeS = 1, browY = 0, mouthY = 0, browTop = -1e9;   // browTop: a fringe stops the brows from going higher
   std::function<void(Canvas&, const Body&, double yaw)> outfit;   // drawn inside the torso, origin at the neck
   std::function<void(Canvas&, double yaw, double pitch)> extra;   // on the head, over everything (moustache, earrings, headphones)
+  std::function<void(Canvas&, double yaw, double pitch, const Light&)> hat;   // headwear, origin = middle of the head (the cast library)
+  std::function<void(Canvas&, const Body&, double yaw)> skirt;    // garment hanging below the waist, drawn over the torso and not cut away
   std::string brow = "";                                          // brow colour, default ink
   HeadCut cut;
 };
 const Cast& castOf(const std::string& name);
 std::vector<std::string> castNames();
+std::map<std::string, Cast> libraryCasts();   // the character library (people_library.cpp); merged into the cast map
 
 // ------------------------------------------------------------------ poses
 struct Arm { double x = 42, y = 108, bend = 9; Pts path; };  // hand from the shoulder and how far the elbow bows out, or a drawn path from the neck
