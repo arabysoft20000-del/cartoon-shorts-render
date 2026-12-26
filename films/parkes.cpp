@@ -129,10 +129,6 @@ static Tex texWhiteboard() {
   return tex(640, 420, [](Canvas& c) {
     c.fillStyle("#f4f1e6"); c.fillRect(0, 0, 640, 420);
     c.strokeStyle("#9aa0a6"); c.lineWidth(8); c.strokeRect(10, 10, 620, 400);
-    c.font("Anton-Regular", 58); c.fillStyle("#1f3d5c"); c.textAlign("left"); c.fillText("WHO IS CALLING?", 34, 84);
-    c.strokeStyle("#d2452f"); c.lineWidth(6);
-    c.beginPath(); c.moveTo(60, 300); c.lineTo(200, 160); c.lineTo(360, 260); c.lineTo(540, 130); c.stroke();
-    c.fillStyle("#d2452f"); c.beginPath(); c.arc(540, 130, 12, 0, 2 * PI); c.fill();
     c.font("BarlowCondensed-ExtraBold", 40); c.fillStyle("#243b4a"); c.fillText("SIGNAL: 0.3 s, 17 yrs", 34, 160);
     c.fillText("NOT LIGHTNING", 250, 340);
     c.font("Anton-Regular", 120); c.fillStyle("#e0a91d"); c.fillText("?", 530, 380);
@@ -377,7 +373,7 @@ static Out outback(vec3 dishPos = {0, 0, 0}, bool building = false, vec3 bPos = 
   w->add(bake(set));
   w->nearShadow = {{dishPos.x, 2, dishPos.z}, 26}; w->farShadow.at = {dishPos.x, 0, dishPos.z};
   // soft warm wash at the base for colour
-  w->lamps.push_back({{dishPos.x + 5, 1.2, dishPos.z + 7}, hex("#ffb46a"), 0.55, 14});
+  w->lamps.push_back({{dishPos.x + 5, 1.2, dishPos.z + 7}, hex("#ffb46a"), 0.30, 14});
   o.w = w; return o;
 }
 
@@ -435,8 +431,6 @@ static Ctrl controlRoom() {
   // a small filing cabinet left with plant
   set->add(bx({0.95, 1.05, 0.55}, {-2.9, 0.525, -1.9}, paint("#65717a", .7), {.r = .03}));
   for (int i = 0; i < 3; i++) { set->add(bx({0.82, 0.26, 0.04}, {-2.9, 0.22 + i * 0.32, -1.61}, paint("#7c8892", .6), {.r = .02})); set->add(bx({0.22, 0.035, 0.04}, {-2.9, 0.26 + i * 0.32, -1.58}, paint("#c9d1d8", .4))); }
-  set->add(cylN(0.17, 0.13, 0.28, {-2.9, 1.2, -1.9}, paint("#b65f3e", .8), 20));
-  for (int i = 0; i < 7; i++) { double a = i * 2 * PI / 7; N l = ball(0.19, {-2.9 + std::cos(a) * .17, 1.5 + (i % 3) * .08, -1.9 + std::sin(a) * .14}, paint(i % 2 ? "#3e7c4e" : "#2f6842", .9)); l->scl = {1, 1.5, .5}; set->add(l); }
   // product poster left of monitors
   set->add(bx({0.72, 0.92, 0.04}, {-1.62, 2.02, -2.6}, paint("#2a2018", .8)));
   set->add(decal(texProductPoster(), 0.64, 0.84, {-1.62, 2.02, -2.565}, DecalOpt{.emit = 0.15}));
@@ -467,7 +461,7 @@ static Ctrl controlRoom() {
   set->add(bx({0.7, 1.1, 0.05}, {-2.7, 1.95, -2.62}, dark)); // dark board behind whiteboard edge
   set->add(bx({1.15, 0.1, 0.45}, {0.35, 3.03, 0.2}, glow("#ffe9c0", 1.4)));
   w->add(bake(set));
-  w->lamps = {{{-1.6, 2.7, -0.2}, hex("#ffd4a0"), 0.75, 10}, {{1.6, 2.7, 0.2}, hex("#ffd4a0"), 0.65, 10}, {{-1.45, 1.3, -1.9}, hex("#ffb45e"), 0.65, 5}};
+  w->lamps = {{{-1.6, 2.7, -0.2}, hex("#ffd4a0"), 0.60, 10}, {{1.6, 2.7, 0.2}, hex("#ffd4a0"), 0.52, 10}, {{-1.45, 1.3, -1.9}, hex("#ffb45e"), 0.55, 5}};
   w->nearShadow = {{0, 1, -1}, 11};
   c.w = w; return c;
 }
@@ -568,11 +562,15 @@ static Kit kitchen() {
   // side walls of cavity
   set->add(bx({0.03, 0.34, 0.36}, {MX + 0.14, MY, MZ}, paint("#3a2f28", .8)));
   set->add(bx({0.44, 0.34, 0.035}, {MX - 0.075, MY, MZ - 0.16}, paint("#c9a05a", .5)));
-  // turntable + mug of water
+  // turntable + plate of food
   N tt = group(); tt->pos = {MX - 0.075, MY - 0.155, MZ + 0.02}; set->add(tt);
   tt->add(cylN(0.155, 0.155, 0.018, {0, 0, 0}, glassM("#9fb0b8"), 28));
-  tt->add(cylN(0.05, 0.042, 0.12, {-0.02, 0.07, 0.02}, paint("#f0e8d2", .4), 20));
-  tt->add(mesh(torusGeo(0.04, 0.011, 6, 16), paint("#f0e8d2", .4), {0.04, 0.07, 0.02}, euler(PI / 2, 0, 0)));
+  tt->add(cylN(0.125, 0.105, 0.016, {0, 0.018, 0}, paint("#f2efe6", .45), 24));
+  tt->add(cylN(0.092, 0.088, 0.038, {0, 0.068, 0}, paint("#c98a45", .8), 20));
+  tt->add(cylN(0.098, 0.094, 0.03, {0, 0.102, 0}, paint("#5a3120", .85), 20));
+  tt->add(bx({0.17, 0.018, 0.17}, {0.01, 0.124, 0}, paint("#f2c14e", .6), {.rot = vec3{0, 0.3, 0}}));
+  tt->add(cylN(0.102, 0.098, 0.022, {0, 0.146, 0}, paint("#63a94a", .8), 20));
+  tt->add(mesh(sphereGeo(0.10, 18, 8, 0, 2 * PI, 0, PI / 2), paint("#d9944a", .75), {0, 0.158, 0}));
   set->add(bx({0.32, 0.012, 0.02}, {MX - 0.075, MY - 0.10, MZ - 0.02}, paint("#6a4a2a", .8))); // rack line
   // keypad panel + decals on right front
   set->add(decal(texKeypad(), 0.15, 0.30, {MX + 0.235, MY - 0.03, MZ + 0.223}, DecalOpt{.emit = 0.55}));
@@ -696,28 +694,6 @@ static N burgerOnly() {
   return g;
 }
 
-// simple striped-sleeve arm with a hand (for POV / accusation inserts)
-static N makeArm(World& w, const std::string& sleeve = "#4f8fa6", bool point = false) {
-  N arm = group(); w.add(arm);
-  Mat skin = paint("#f0c39a", .6), slv = paint(sleeve, .8), white = paint("#eef0ee", .85);
-  N g = group(); arm->add(g);
-  g->add(ball(0.085, {0, 0, 0}, skin));
-  if (point) {
-    g->add(bx({0.06, 0.20, 0.055}, {0, 0.155, 0}, skin, {.r = .028}));
-    g->add(ball(0.034, {0, 0.255, 0}, skin));
-    g->add(bx({0.065, 0.13, 0.065}, {0.072, 0.045, 0.02}, skin, {.r = .03}));
-    g->add(ball(0.03, {0.04, 0.045, 0.05}, skin));
-  }
-  if (point) {
-    g->add(bx({0.19, 0.70, 0.16}, {0, -0.42, 0.03}, slv, {.r = .05}));
-    for (int i = 0; i < 3; i++) g->add(bx({0.2, 0.07, 0.17}, {0, -0.20 - i * 0.16, 0.03}, white, {.r = .02}));
-  } else {
-    g->add(bx({0.19, 0.5, 0.16}, {0, -0.3, 0.03}, slv, {.r = .05}));
-    for (int i = 0; i < 3; i++) g->add(bx({0.2, 0.07, 0.17}, {0, -0.14 - i * 0.13, 0.03}, white, {.r = .02}));
-  }
-  return arm;
-}
-
 // ------------------------------------------------------------------ 1. hook
 static std::shared_ptr<World> hookShot() {
   Out o = outback({0, 0, 0}, false); auto w = o.w;
@@ -732,9 +708,9 @@ static std::shared_ptr<World> hookShot() {
   auto star2 = std::make_shared<Star>(8, true, "#ffe9c2"); w->add(star2->node);
   w->lateTick([star, star2, feed](double t, const World& W) {
     double k = 0.95 * std::exp(-std::pow((t - 0.38) / 0.11, 2)) + 0.65 * std::exp(-std::pow((t - 1.55) / 0.10, 2)) + 0.35 * std::exp(-std::pow((t - 1.95) / 0.12, 2));
-    star->show(sat(k), feed, 3.4, W, t * 0.9);
+    star->show(sat(k), feed, 1.25, W, t * 0.9);
     double k2 = 0.5 * std::exp(-std::pow((t - 0.42) / 0.12, 2)) + 0.4 * std::exp(-std::pow((t - 1.6) / 0.12, 2));
-    star2->show(sat(k2), vec3{7.5, 17.0, -3.0}, 2.6, W, t * 0.5);
+    star2->show(sat(k2), vec3{7.5, 17.0, -3.0}, 1.0, W, t * 0.5);
   });
   addWave(*w, {1.5, 16.4, 1.0}, feed, 1.35, 2.35, 1, 0.07, 0.36, 0.1, "#aeeeff", 0.0);
   w->lamps.push_back({feed, hex("#9fe9ff"), 2.4, 10});
@@ -758,8 +734,8 @@ static std::shared_ptr<World> seventeenShot() {
   ivy->key({.t = 1.7, .dur = 0.3, .face = "tired", .pose = "relaxed", .gaze = vec2{-0.25, 0.1}, .yaw = -0.45, .tilt = -3, .sweat = 0.4});
   ivy->key({.t = 2.35, .dur = 0.3, .face = "suspicious", .pose = "think", .gaze = vec2{0.1, 0.4}, .yaw = -0.15, .tilt = 2});
   ivy->blink({0.45, 1.55, 2.6}); ivy->live(*w);
-  w->camera = cameraPath({{.t = 0, .p = {2.35, 1.52, 3.35}, .look = vec3{0.15, 1.42, -1.2}, .fov = 56, .creep = 0.06},
-                          {.t = 3.0, .p = {1.95, 1.48, 2.95}, .look = vec3{0.1, 1.4, -1.2}, .fov = 56, .move = 2.6, .creep = 0.06, .ease = "soft"}});
+  w->camera = cameraPath({{.t = 0, .p = {2.35, 1.52, 3.35}, .look = vec3{0.15, 1.42, -1.2}, .fov = 56, .creep = 0.05},
+                          {.t = 3.15, .p = {1.92, 1.48, 2.90}, .look = vec3{0.1, 1.4, -1.2}, .fov = 56, .move = 2.95, .creep = 0.05, .ease = "soft"}});
   return w;
 }
 
@@ -771,11 +747,11 @@ static std::shared_ptr<World> listenShot() {
   auto star = std::make_shared<Star>(12, true, "#c8f8ff"); w->add(star->node);
   w->lateTick([star, feed](double t, const World& W) {
     double k = 0.7 * std::exp(-std::pow((t - 0.25) / 0.12, 2)) + 1.0 * std::exp(-std::pow((t - 2.32) / 0.10, 2)) + 0.55 * std::exp(-std::pow((t - 2.68) / 0.12, 2));
-    star->show(sat(k), feed, 3.0, W, t * 0.8);
+    star->show(sat(k), feed, 1.15, W, t * 0.8);
   });
   w->lamps.push_back({feed, hex("#9fe9ff"), 1.8, 7});
   w->camera = cameraPath({{.t = 0, .p = {2.6, 6.4, 10.0}, .look = vec3{0.0, 11.6, 4.5}, .fov = 50, .creep = 0.05},
-                          {.t = 2.9, .p = {2.0, 7.2, 8.9}, .look = vec3{0.0, 11.8, 4.5}, .fov = 48, .move = 2.5, .creep = 0.06, .ease = "soft"}});
+                          {.t = 3.0, .p = {1.95, 7.25, 8.8}, .look = vec3{0.0, 11.8, 4.5}, .fov = 48, .move = 2.75, .creep = 0.05, .ease = "soft"}});
   return w;
 }
 
@@ -787,14 +763,14 @@ static std::shared_ptr<World> blipShot() {
   auto starB = std::make_shared<Star>(10, true, "#bdf4ff"); w->add(starB->node);
   w->lateTick([starA, starB, feed](double t, const World& W) {
     double kA = 1.0 * std::exp(-std::pow((t - 0.35) / 0.14, 2)) + 0.5 * std::exp(-std::pow((t - 0.62) / 0.12, 2));
-    starA->show(sat(kA), vec3{11.0, 18.0, -16.0}, 3.6, W, t * 0.9);
+    starA->show(sat(kA), vec3{11.0, 18.0, -16.0}, 1.35, W, t * 0.9);
     double kB = 1.05 * std::exp(-std::pow((t - 1.12) / 0.10, 2)) + 0.45 * std::exp(-std::pow((t - 1.32) / 0.10, 2));
-    starB->show(sat(kB), feed, 2.4, W, t * 0.7);
+    starB->show(sat(kB), feed, 1.10, W, t * 0.7);
   });
   addWave(*w, {11.0, 18.0, -16.0}, feed, 0.32, 1.18, 1, 0.12, 0.5, 0.05, "#bdf4ff");
   w->camera = cameraPath({{.t = 0, .p = {-8.0, 7.5, 23.0}, .look = vec3{5.0, 14.0, -7.0}, .fov = 40, .creep = 0.04},
-                          {.t = 0.5, .p = {-6.6, 6.8, 22.2}, .look = vec3{4.4, 13.4, -6.2}, .fov = 42, .move = 0.45, .ease = "soft"},
-                          {.t = 1.4, .p = {7.8, 2.8, 19.2}, .look = vec3{0.0, 8.2, 0.0}, .fov = 56, .move = 0.85, .ease = "soft"}});
+                          {.t = 0.58, .p = {-6.6, 6.8, 22.2}, .look = vec3{4.4, 13.4, -6.2}, .fov = 42, .move = 0.55, .ease = "soft"},
+                          {.t = 1.6, .p = {7.5, 2.8, 19.1}, .look = vec3{0.0, 8.2, 0.0}, .fov = 56, .move = 0.98, .ease = "soft"}});
   return w;
 }
 
@@ -813,7 +789,7 @@ static std::shared_ptr<World> screenShot() {
   max->key({.t = 2.45, .dur = 0.16, .ease = "back", .face = "surprised", .pose = "relaxed", .gaze = vec2{0.1, 0.42}, .pitch = 0.02, .tilt = -5, .pop = 1});
   max->blink({0.75, 1.7, 2.7}); max->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {0.92, 1.62, 3.30}, .look = vec3{-0.45, 2.0, -2.6}, .fov = 52, .creep = 0.04},
-                          {.t = 2.7, .p = {0.72, 1.60, 3.10}, .look = vec3{-0.45, 1.97, -2.6}, .fov = 50, .move = 2.3, .creep = 0.05, .ease = "soft"}});
+                          {.t = 2.55, .p = {0.70, 1.60, 3.08}, .look = vec3{-0.45, 1.97, -2.6}, .fov = 50, .move = 2.25, .creep = 0.05, .ease = "soft"}});
   return w;
 }
 
@@ -845,7 +821,7 @@ static std::shared_ptr<World> calendarShot() {
     pg2->rot = euler(-a2, 0, 0);
   });
   w->camera = cameraPath({{.t = 0, .p = {1.93, 2.0, 0.28}, .look = vec3{2.02, 2.04, -2.6}, .fov = 40, .creep = 0.04},
-                          {.t = 2.2, .p = {1.98, 2.01, 0.02}, .look = vec3{2.02, 2.04, -2.6}, .fov = 38, .move = 2.0, .creep = 0.04, .ease = "soft"}});
+                          {.t = 2.25, .p = {1.98, 2.01, 0.00}, .look = vec3{2.02, 2.04, -2.6}, .fov = 38, .move = 2.05, .creep = 0.04, .ease = "soft"}});
   return w;
 }
 
@@ -876,7 +852,7 @@ static std::shared_ptr<World> highfiveShot() {
   ivy->key({.t = 1.52, .dur = 0.25, .face = "grin", .lean = 0, .handL = vec2{-84, -78}, .handR = vec2{84, -76}});
   ivy->blink({0.38, 1.38}); ivy->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {0.0, 1.48, 3.05}, .look = vec3{0.0, 1.42, -0.92}, .fov = 50, .creep = 0.04},
-                          {.t = 1.8, .p = {0.0, 1.46, 2.75}, .look = vec3{0.0, 1.42, -0.92}, .fov = 48, .move = 1.5, .creep = 0.04, .ease = "soft"}});
+                          {.t = 1.95, .p = {0.0, 1.46, 2.72}, .look = vec3{0.0, 1.42, -0.92}, .fov = 48, .move = 1.65, .creep = 0.04, .ease = "soft"}});
   return w;
 }
 
@@ -887,7 +863,7 @@ static std::shared_ptr<World> lightningShot() {
   auto ivy = cast(*w, "ivy", {0.58, 0, -0.88});
   w->tick([no = c.noMatch](double t, World& W) {
     no->visible = t > 1.10;
-    if (t > 0.16 && t < 0.31) { double u = (t - 0.235) / 0.075; W.flash = std::max(W.flash, 0.26 * (1.0 - std::fabs(u))); }
+    if (t > 0.56 && t < 0.90) { double u = (t - 0.73) / 0.17; W.flash = std::max(W.flash, 0.10 * (1.0 - std::fabs(u))); }
   });
   max->key({.t = 0, .dur = 0, .face = "smug", .pose = "point", .gaze = vec2{0.2, 0.5}, .tilt = -3});
   max->key({.t = 0.34, .dur = 0.22, .face = "grin", .pose = "relaxed", .gaze = vec2{0.25, 0.45}, .tilt = 0});
@@ -904,7 +880,7 @@ static std::shared_ptr<World> lightningShot() {
   ivy->key({.t = 2.45, .dur = 0.22, .face = "nervous", .yaw = -0.08, .tilt = 3, .sweat = 0.4});
   ivy->blink({0.7, 1.55, 2.3}); ivy->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {-2.35, 1.55, 3.25}, .look = vec3{0.05, 1.42, -1.15}, .fov = 56, .creep = 0.05},
-                          {.t = 2.6, .p = {-1.9, 1.49, 2.9}, .look = vec3{0.0, 1.42, -1.15}, .fov = 56, .move = 2.3, .creep = 0.06, .ease = "soft"}});
+                          {.t = 2.8, .p = {-1.84, 1.49, 2.86}, .look = vec3{0.0, 1.42, -1.15}, .fov = 56, .move = 2.55, .creep = 0.05, .ease = "soft"}});
   return w;
 }
 
@@ -926,7 +902,7 @@ static std::shared_ptr<World> focusShot() {
   ivy->blink({0.5, 1.6, 2.78}); ivy->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {1.85, 1.52, 4.05}, .look = vec3{0.15, 1.42, -1.2}, .fov = 48, .creep = 0.03},
                           {.t = 2.25, .p = {1.72, 1.50, 3.90}, .look = vec3{0.15, 1.42, -1.2}, .fov = 48, .move = 2.0, .creep = 0.03, .ease = "soft"},
-                          {.t = 3.5, .p = {1.42, 1.46, 3.35}, .look = vec3{0.15, 1.42, -1.2}, .fov = 47, .move = 0.7, .ease = "soft"}});
+                          {.t = 3.6, .p = {1.38, 1.45, 3.30}, .look = vec3{0.15, 1.42, -1.2}, .fov = 46, .move = 0.85, .creep = 0.03, .ease = "soft"}});
   return w;
 }
 
@@ -934,97 +910,139 @@ static std::shared_ptr<World> focusShot() {
 static std::shared_ptr<World> monitorShot() {
   Out o = outback({-2.5, 0, -11}, false); auto w = o.w;
   tripodGear(*w, texLockup(), {0, 0, 4.5});
-  auto max = cast(*w, "max", {-0.88, 0, 4.92});
-  auto ivy = cast(*w, "ivy", {0.88, 0, 4.86});
+  N spool = group(); spool->pos = {-1.55, 0.18, 5.02}; w->add(spool);
+  spool->add(cylN(0.17, 0.17, 0.13, {0, 0, 0}, paint("#3b4148", .6), 20, euler(PI / 2, 0, 0)));
+  spool->add(cylN(0.075, 0.075, 0.16, {0, 0, 0}, paint("#8f5a32", .7), 16, euler(PI / 2, 0, 0)));
+  spool->add(cylN(0.135, 0.135, 0.09, {0, 0, 0}, paint("#1a1e24", .8), 20, euler(PI / 2, 0, 0)));
+  Mat cableM = paint("#15191e", .65);
+  auto pt = [](double u) { return vec3{-1.38 + 1.64 * u, 0.075 + 0.11 * std::sin(u * PI) + 0.06 * (1.0 - u), 4.86 - 0.23 * u}; };
+  std::vector<N> segs;
+  for (int i = 0; i < 14; i++) {
+    N seg = barN(pt(i / 14.0), pt((i + 1) / 14.0), 0.028, cableM);
+    seg->visible = false; w->add(seg); segs.push_back(seg);
+  }
+  N plug = bx({0.10, 0.075, 0.13}, {0.28, 0.13, 4.62}, paint("#e0a72e", .5), {.r = .02});
+  plug->visible = false; w->add(plug);
   auto star = std::make_shared<Star>(8, true, "#fff2c8"); w->add(star->node);
   w->lateTick([star](double t, const World& W) {
-    double k = 0.9 * std::exp(-std::pow((t - 2.3) / 0.08, 2)) + 0.9 * std::exp(-std::pow((t - 3.9) / 0.10, 2));
-    star->show(sat(k), vec3{0.0, 1.45, 4.66}, 0.85, W, t * 2.0);
+    double k = 0.9 * std::exp(-std::pow((t - 2.86) / 0.08, 2)) + 0.9 * std::exp(-std::pow((t - 3.48) / 0.10, 2));
+    star->show(sat(k), vec3{0.0, 1.45, 4.66}, 0.68, W, t * 2.0);
   });
-  max->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "think", .gaze = vec2{0.35, -0.1}, .yaw = 0.25, .pitch = 0.22});
-  max->key({.t = 1.42, .dur = 0.28, .face = "suspicious", .pose = "point", .gaze = vec2{0.3, -0.1}, .pitch = 0.15, .lean = 3, .handR = vec2{96, -38}});
-  max->key({.t = 2.22, .dur = 0.14, .ease = "back", .face = "spot", .pose = "relaxed", .gaze = vec2{0.3, 0.0}, .pitch = 0.1, .tilt = -4, .pop = 1});
-  max->key({.t = 2.72, .dur = 0.16, .ease = "back", .face = "surprised", .gaze = vec2{0.28, 0.02}, .tilt = 0, .pop = 1});
-  max->key({.t = 3.2, .dur = 0.26, .face = "surprised", .gaze = vec2{0.3, 0.1}, .yaw = 0.5, .pitch = 0.04});
-  max->blink({0.95, 1.9, 2.6}); max->live(*w);
-  ivy->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "think", .gaze = vec2{-0.3, -0.05}, .yaw = -0.25, .pitch = 0.2});
-  ivy->key({.t = 1.5, .dur = 0.28, .face = "deadpan", .pose = "handOnHip", .gaze = vec2{-0.25, 0.0}, .pitch = 0.15, .tilt = 3});
-  ivy->key({.t = 2.26, .dur = 0.14, .ease = "back", .face = "spot", .pose = "relaxed", .gaze = vec2{-0.28, 0.02}, .pitch = 0.1, .tilt = 4, .pop = 1});
-  ivy->key({.t = 2.76, .dur = 0.16, .ease = "back", .face = "surprised", .gaze = vec2{-0.25, 0.05}, .tilt = 0, .pop = 1});
-  ivy->key({.t = 3.25, .dur = 0.26, .face = "surprised", .gaze = vec2{-0.25, 0.12}, .yaw = -0.5, .pitch = 0.04});
-  ivy->blink({1.0, 1.94, 2.64}); ivy->live(*w);
-  w->camera = cameraPath({{.t = 0, .p = {-2.5, 1.90, 9.3}, .look = vec3{0.1, 1.88, 4.5}, .fov = 50, .creep = 0.05},
-                          {.t = 4.1, .p = {-1.75, 1.82, 8.1}, .look = vec3{0.1, 1.86, 4.5}, .fov = 48, .move = 3.5, .creep = 0.05, .ease = "soft"}});
+  auto max = cast(*w, "max", {-1.16, 0, 4.88});
+  auto ivy = cast(*w, "ivy", {0.94, 0, 4.86});
+  max->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "think", .gaze = vec2{0.42, -0.08}, .yaw = 0.24, .pitch = 0.18});
+  max->key({.t = 0.90, .dur = 0.25, .face = "suspicious", .pose = "point", .gaze = vec2{0.38, -0.1}, .pitch = 0.12, .lean = 3, .handR = vec2{86, -48}});
+  max->key({.t = 1.62, .dur = 0.20, .ease = "soft", .face = "suspicious", .pose = "relaxed", .gaze = vec2{0.35, -0.55}, .yaw = 0.64, .pitch = 0.42, .lean = 9, .handR = vec2{28, -65}});
+  max->key({.t = 2.10, .dur = 0.26, .face = "suspicious", .pose = "relaxed", .gaze = vec2{0.25, -0.5}, .yaw = 0.42, .pitch = 0.38, .lean = 7, .handR = vec2{34, -62}});
+  max->key({.t = 2.75, .dur = 0.24, .face = "spot", .pose = "relaxed", .gaze = vec2{0.2, -0.05}, .yaw = 0.18, .pitch = 0.08, .tilt = -3, .lean = 2, .handR = vec2{44, -40}});
+  max->key({.t = 3.25, .dur = 0.30, .face = "spot", .pose = "point", .gaze = vec2{0.22, -0.1}, .pitch = 0.06, .tilt = -4, .handR = vec2{96, -42}});
+  max->blink({0.7, 1.9, 2.7, 3.45}); max->live(*w);
+  ivy->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "think", .gaze = vec2{-0.36, -0.08}, .yaw = -0.22, .pitch = 0.18});
+  ivy->key({.t = 1.10, .dur = 0.28, .face = "deadpan", .pose = "handOnHip", .gaze = vec2{-0.3, -0.06}, .pitch = 0.14, .tilt = 3});
+  ivy->key({.t = 1.85, .dur = 0.24, .face = "suspicious", .pose = "relaxed", .gaze = vec2{-0.3, -0.42}, .yaw = -0.32, .pitch = 0.36, .lean = 6, .handL = vec2{-24, -60}});
+  ivy->key({.t = 2.35, .dur = 0.24, .face = "deadpan", .pose = "relaxed", .gaze = vec2{-0.26, -0.35}, .yaw = -0.24, .pitch = 0.3, .lean = 4, .handL = vec2{-30, -55}});
+  ivy->key({.t = 2.80, .dur = 0.22, .face = "spot", .pose = "relaxed", .gaze = vec2{-0.25, -0.05}, .yaw = -0.15, .pitch = 0.08, .tilt = 3});
+  ivy->key({.t = 3.30, .dur = 0.24, .face = "surprised", .pose = "relaxed", .gaze = vec2{-0.22, 0.0}, .yaw = -0.1, .pitch = 0.04, .tilt = 4});
+  ivy->blink({0.95, 2.05, 3.05}); ivy->live(*w);
+  w->tick([segs, plug](double t, World&) {
+    for (size_t i = 0; i < segs.size(); i++) segs[i]->visible = t > 1.55 + 1.15 * (double)i / (double)segs.size();
+    plug->visible = t > 2.66;
+  });
+  w->camera = cameraPath({{.t = 0, .p = {-2.55, 1.92, 9.35}, .look = vec3{0.15, 1.72, 4.55}, .fov = 50, .creep = 0.04},
+                          {.t = 1.75, .p = {-2.15, 1.80, 8.55}, .look = vec3{0.05, 1.55, 4.60}, .fov = 49, .move = 1.65, .ease = "soft"},
+                          {.t = 3.71, .p = {-1.42, 1.62, 7.55}, .look = vec3{-0.18, 1.33, 4.68}, .fov = 46, .move = 1.90, .ease = "soft"}});
   return w;
 }
 
 // ------------------------------------------------------------------ 11. freq (screen insert)
 static std::shared_ptr<World> freqShot() {
   Out o = outback({-2.5, 0, -11}, false); auto w = o.w;
-  tripodGear(*w, texFreq(), {0, 0, 4.5});
+  tripodGear(*w, texLockup(), {0, 0, 4.5});
+  N found = decal(texFreq(), 0.42, 0.235, {0, 1.44, 4.575}, DecalOpt{.emit = 1.55, .offset = -5});
+  found->visible = false; w->add(found);
   auto star = std::make_shared<Star>(8, true, "#fff2c8"); w->add(star->node);
   w->lateTick([star](double t, const World& W) {
-    double k = 1.0 * std::exp(-std::pow((t - 0.05) / 0.09, 2)) + 0.8 * std::exp(-std::pow((t - 0.82) / 0.10, 2));
-    star->show(sat(k), vec3{0.16, 1.5, 4.65}, 0.8, W, t * 2.0);
+    double k = 1.0 * std::exp(-std::pow((t - 0.16) / 0.09, 2)) + 0.8 * std::exp(-std::pow((t - 1.10) / 0.10, 2));
+    star->show(sat(k), vec3{0.16, 1.5, 4.65}, 0.68, W, t * 2.0);
+  });
+  w->tick([found](double t, World& W) {
+    found->visible = t > 0.12;
+    if (t > 0.10 && t < 0.30) {
+      double d = t - 0.12;
+      found->pos = {0.03 * std::sin(d * 95.0) * std::exp(-d * 12.0), 1.44, 4.575};
+      W.flash = std::max(W.flash, 0.11 * std::exp(-std::pow((t - 0.15) / 0.04, 2)));
+    }
   });
   w->camera = cameraPath({{.t = 0, .p = {0.35, 1.48, 5.9}, .look = vec3{0.0, 1.43, 4.5}, .fov = 38, .creep = 0.04},
-                          {.t = 1.7, .p = {0.3, 1.47, 5.62}, .look = vec3{0.0, 1.43, 4.5}, .fov = 36, .move = 1.45, .creep = 0.04, .ease = "soft"}});
+                          {.t = 2.09, .p = {0.28, 1.46, 5.40}, .look = vec3{0.0, 1.43, 4.5}, .fov = 35, .move = 1.90, .creep = 0.04, .ease = "soft"}});
   return w;
 }
 
 // ------------------------------------------------------------------ 12. rush
 static std::shared_ptr<World> rushShot() {
   Kit k = kitchen(); auto w = k.w;
-  auto max = cast(*w, "max", {3.0, 0, -0.2});
-  auto ivy = cast(*w, "ivy", {3.5, 0, 0.5});
-  max->key({.t = 0, .dur = 0, .face = "shock", .pose = "relaxed", .at = vec3{3.0, 0, -0.2}});
-  max->key({.t = 0.05, .dur = 0.80, .ease = "linear", .face = "shock", .pose = "relaxed", .at = vec3{-0.16, 0, -1.32}, .walk = 1});
-  max->key({.t = 1.0, .dur = 0.22, .face = "spot", .pose = "relaxed", .gaze = vec2{0.25, -0.12}, .pitch = 0.1, .lean = 2});
-  max->key({.t = 1.55, .dur = 0.25, .face = "spot", .gaze = vec2{0.18, -0.18}, .pitch = 0.14});
-  max->key({.t = 1.8, .dur = 0.25, .face = "suspicious", .pose = "shrug", .gaze = vec2{0.2, -0.05}, .yaw = 0.34, .tilt = 3});
-  max->blink({0.9, 1.7}); max->live(*w);
-  ivy->key({.t = 0, .dur = 0, .face = "shock", .pose = "relaxed", .at = vec3{3.5, 0, 0.5}});
-  ivy->key({.t = 0.08, .dur = 0.86, .ease = "linear", .face = "shock", .pose = "relaxed", .at = vec3{0.55, 0, -1.24}, .walk = 1});
-  ivy->key({.t = 1.3, .dur = 0.26, .face = "spot", .pose = "think", .gaze = vec2{0.25, -0.2}, .pitch = 0.12});
-  ivy->key({.t = 1.85, .dur = 0.24, .face = "suspicious", .pose = "relaxed", .gaze = vec2{0.2, -0.1}, .yaw = -0.32, .tilt = -3});
-  ivy->blink({0.95, 1.72}); ivy->live(*w);
-  w->camera = cameraPath({{.t = 0, .p = {1.95, 2.65, 4.6}, .look = vec3{0.3, 0.95, -1.2}, .fov = 56, .creep = 0.05},
-                          {.t = 2.1, .p = {0.9, 2.3, 4.15}, .look = vec3{0.1, 1.0, -1.35}, .fov = 56, .move = 1.85, .creep = 0.05, .ease = "soft"}});
+  Mat trimM = paint("#e7e0ce", .72), doorM = paint("#7c5b3f", .82), leafM = paint("#8a6848", .78);
+  N dr = group(); w->add(dr);
+  dr->add(bx({0.04, 2.14, 1.02}, {3.69, 1.07, 0.45}, paint("#070b0e", .95)));
+  dr->add(bx({0.11, 2.24, 0.12}, {3.64, 1.12, -0.09}, trimM, {.r = .02}));
+  dr->add(bx({0.11, 2.24, 0.12}, {3.64, 1.12, 0.99}, trimM, {.r = .02}));
+  dr->add(bx({0.11, 0.12, 1.20}, {3.64, 2.21, 0.45}, trimM, {.r = .02}));
+  N leaf = group(); leaf->pos = {3.65, 0, 0.98}; leaf->rot = euler(0, 1.02, 0); dr->add(leaf);
+  leaf->add(bx({0.90, 2.04, 0.055}, {-0.45, 1.04, 0}, leafM, {.r = .02}));
+  leaf->add(bx({0.08, 0.05, 0.08}, {-0.80, 1.02, 0.06}, paint("#d7b15c", .4), {.r = .02}));
+  auto max = cast(*w, "max", {3.28, 0, 0.88});
+  auto ivy = cast(*w, "ivy", {3.50, 0, 0.28});
+  max->key({.t = 0, .dur = 0, .face = "shock", .pose = "relaxed", .at = vec3{3.28, 0, 0.88}});
+  max->key({.t = 0.06, .dur = 0.92, .ease = "linear", .face = "shock", .pose = "relaxed", .at = vec3{0.58, 0, -1.32}, .walk = 1});
+  max->key({.t = 1.00, .dur = 0.22, .face = "spot", .pose = "relaxed", .gaze = vec2{0.22, -0.14}, .pitch = 0.12, .lean = 2});
+  max->key({.t = 1.38, .dur = 0.22, .face = "suspicious", .pose = "think", .gaze = vec2{0.18, -0.18}, .pitch = 0.14, .tilt = -3});
+  max->blink({1.15}); max->live(*w);
+  ivy->key({.t = 0, .dur = 0, .face = "shock", .pose = "relaxed", .at = vec3{3.50, 0, 0.28}});
+  ivy->key({.t = 0.08, .dur = 0.94, .ease = "linear", .face = "shock", .pose = "relaxed", .at = vec3{-0.62, 0, -1.16}, .walk = 1});
+  ivy->key({.t = 1.08, .dur = 0.22, .face = "spot", .pose = "relaxed", .gaze = vec2{0.25, -0.16}, .pitch = 0.12});
+  ivy->key({.t = 1.42, .dur = 0.20, .face = "suspicious", .pose = "relaxed", .gaze = vec2{0.2, -0.12}, .yaw = -0.28, .tilt = 3});
+  ivy->blink({1.2}); ivy->live(*w);
+  w->camera = cameraPath({{.t = 0, .p = {1.05, 1.80, 3.85}, .look = vec3{3.15, 1.18, 0.50}, .fov = 58, .creep = 0.04},
+                          {.t = 0.55, .p = {0.98, 1.76, 3.55}, .look = vec3{2.20, 1.22, 0.10}, .fov = 56, .move = 0.55, .ease = "soft"},
+                          {.t = 1.08, .p = {0.86, 1.70, 3.25}, .look = vec3{0.02, 1.30, -1.22}, .fov = 55, .move = 0.70, .ease = "soft"},
+                          {.t = 1.66, .p = {0.72, 1.62, 2.95}, .look = vec3{-0.05, 1.32, -1.42}, .fov = 52, .move = 0.58, .ease = "soft"}});
   return w;
 }
 
 // ------------------------------------------------------------------ 13. cook (cup in, wait, press again)
 static std::shared_ptr<World> cookShot() {
   Kit k = kitchen(); auto w = k.w;
-  // animated cup going in
-  N cup = group();
-  cup->add(cylN(0.06, 0.05, 0.12, {0, 0.06, 0}, paint("#f0e8d2", .4), 20));
-  cup->add(mesh(torusGeo(0.04, 0.011, 6, 16), paint("#f0e8d2", .4), {0.055, 0.06, 0}, euler(PI / 2, 0, 0)));
-  cup->add(cylN(0.052, 0.05, 0.02, {0, 0.115, 0}, paint("#8fd0e8", .3), 20));
-  w->add(cup);
-  w->tick([k, cup](double t, World&) {
-    double u = sio(seg(t, 0.12, 0.62));
-    cup->pos = {0.55 + (-0.95 - 0.55) * u, 1.16 + 0.28 * std::sin(u * PI) + 0.0 * u, -1.25 + (-0.78) * u};
-    cup->scl = {1, 1, 1};
-    cup->visible = t < 0.9;
-    k.door->rot = euler(0, -1.22 * (1.0 - sio(seg(t, 0.36, 0.9))), 0);
+  N dish = group();
+  dish->add(cylN(0.16, 0.13, 0.02, {0, 0.011, 0}, paint("#f4f0e6", .4), 24));
+  dish->add(burgerOnly());
+  w->add(dish);
+  w->tick([k, dish](double t, World&) {
+    double u = sio(seg(t, 0.10, 0.52));
+    dish->pos = {0.42 + (-0.425 - 0.42) * u, 1.15 + 0.27 * std::sin(u * PI) - 0.13 * u, -1.28 + (-2.18 + 1.28) * u};
+    dish->visible = t < 0.57;
+    k.door->rot = euler(0, -1.22 * (1.0 - sio(seg(t, 0.55, 1.03))), 0);
   });
   auto max = cast(*w, "max", {0.58, 0, -1.32});
   auto ivy = cast(*w, "ivy", {-0.62, 0, -1.16});
   max->key({.t = 0, .dur = 0, .face = "spot", .pose = "relaxed", .gaze = vec2{0.2, -0.2}, .pitch = 0.15});
   max->key({.t = 0.85, .dur = 0.22, .face = "suspicious", .pose = "think", .gaze = vec2{0.2, -0.15}, .pitch = 0.14});
-  max->key({.t = 1.55, .dur = 0.22, .face = "deadpan", .pose = "relaxed", .gaze = vec2{0.2, -0.2}, .yaw = 0.22, .pitch = 0.12, .tilt = -4});
-  max->key({.t = 1.86, .dur = 0.12, .ease = "back", .face = "suspicious", .yaw = 0.12, .tilt = 3});
-  max->key({.t = 2.3, .dur = 0.22, .face = "suspicious", .pose = "shrug", .gaze = vec2{0.15, -0.1}, .yaw = 0.35});
-  max->blink({0.6, 1.4, 2.2}); max->press(1.96, {-0.115, 1.14, -1.89}, 0.16, 0.34, false); max->live(*w);
+  max->key({.t = 1.70, .dur = 0.24, .face = "deadpan", .pose = "relaxed", .gaze = vec2{0.2, -0.2}, .yaw = 0.2, .pitch = 0.12, .tilt = -4});
+  max->key({.t = 2.08, .dur = 0.18, .ease = "back", .face = "suspicious", .yaw = 0.12, .tilt = 3});
+  max->key({.t = 2.52, .dur = 0.22, .face = "suspicious", .gaze = vec2{0.18, -0.14}, .yaw = 0.28, .pitch = 0.13, .tilt = 3, .lean = 2});
+  max->key({.t = 2.96, .dur = 0.24, .face = "deadpan", .pose = "relaxed", .gaze = vec2{0.15, -0.1}, .yaw = 0.18, .tilt = -3});
+  max->key({.t = 3.42, .dur = 0.22, .face = "tired", .pose = "shrug", .gaze = vec2{0.15, -0.05}, .yaw = 0.10, .tilt = 3});
+  max->blink({0.6, 1.45, 2.3, 3.15}); max->press(2.64, {-0.115, 1.14, -1.89}, 0.16, 0.32, false); max->live(*w);
   ivy->key({.t = 0, .dur = 0, .face = "deadpan", .pose = "relaxed", .gaze = vec2{0.25, -0.2}, .pitch = 0.15});
-  ivy->key({.t = 0.9, .dur = 0.24, .face = "suspicious", .pose = "handOnHip", .gaze = vec2{0.25, -0.2}, .pitch = 0.14});
-  ivy->key({.t = 1.6, .dur = 0.22, .face = "deadpan", .pose = "think", .gaze = vec2{0.15, -0.18}, .yaw = -0.26, .tilt = 4});
-  ivy->key({.t = 1.92, .dur = 0.22, .face = "suspicious", .pose = "relaxed", .gaze = vec2{0.2, -0.18}, .yaw = 0.08, .tilt = 0});
-  ivy->key({.t = 2.36, .dur = 0.22, .face = "tired", .gaze = vec2{0.15, -0.05}, .yaw = 0.0, .tilt = -2});
-  ivy->blink({0.55, 1.35, 2.25}); ivy->live(*w);
-  w->camera = cameraPath({{.t = 0, .p = {2.45, 1.45, 2.6}, .look = vec3{0.15, 1.28, -1.5}, .fov = 52, .creep = 0.05},
-                          {.t = 2.8, .p = {2.0, 1.4, 2.2}, .look = vec3{0.1, 1.26, -1.55}, .fov = 52, .move = 2.4, .creep = 0.05, .ease = "soft"}});
+  ivy->key({.t = 0.92, .dur = 0.24, .face = "suspicious", .pose = "handOnHip", .gaze = vec2{0.25, -0.2}, .pitch = 0.14});
+  ivy->key({.t = 1.72, .dur = 0.22, .face = "deadpan", .pose = "think", .gaze = vec2{0.15, -0.18}, .yaw = -0.24, .tilt = 4});
+  ivy->key({.t = 2.12, .dur = 0.22, .face = "suspicious", .pose = "relaxed", .gaze = vec2{0.2, -0.18}, .yaw = 0.08, .tilt = 0});
+  ivy->key({.t = 2.58, .dur = 0.22, .face = "suspicious", .pose = "handOnHip", .gaze = vec2{0.18, -0.16}, .yaw = 0.0});
+  ivy->key({.t = 3.06, .dur = 0.22, .face = "tired", .pose = "relaxed", .gaze = vec2{0.15, -0.06}, .yaw = -0.08, .tilt = -2});
+  ivy->key({.t = 3.50, .dur = 0.20, .face = "suspicious", .pose = "shrug", .gaze = vec2{0.15, -0.04}, .yaw = -0.16, .tilt = 3});
+  ivy->blink({0.55, 1.35, 2.25, 3.25}); ivy->live(*w);
+  w->camera = cameraPath({{.t = 0, .p = {2.45, 1.45, 2.6}, .look = vec3{0.15, 1.28, -1.5}, .fov = 52, .creep = 0.04},
+                          {.t = 1.75, .p = {2.10, 1.41, 2.30}, .look = vec3{0.12, 1.27, -1.55}, .fov = 51, .move = 1.70, .ease = "soft"},
+                          {.t = 3.63, .p = {1.78, 1.36, 1.93}, .look = vec3{0.08, 1.24, -1.62}, .fov = 48, .move = 1.82, .ease = "soft"}});
   return w;
 }
 
@@ -1033,17 +1051,17 @@ static std::shared_ptr<World> slewShot() {
   Out o = outback({-2, 0, -4}, true, {8.5, 0, -7}, true); auto w = o.w;
   w->tick([o](double t, World&) {
     double yaw, pitch;
-    if (t < 1.45) { yaw = 0.85 * std::sin(t * 2.2 + 0.3); pitch = 0.52 + 0.2 * std::sin(t * 3.0); }
+    if (t < 1.08) { yaw = 0.85 * std::sin(t * 2.8 + 0.3); pitch = 0.52 + 0.2 * std::sin(t * 3.4); }
     else {
-      double u = sio(seg(t, 1.45, 2.15));
-      double y0 = 0.85 * std::sin(1.45 * 2.2 + 0.3), p0 = 0.52 + 0.2 * std::sin(1.45 * 3.0);
+      double u = sio(seg(t, 1.08, 1.72));
+      double y0 = 0.85 * std::sin(1.08 * 2.8 + 0.3), p0 = 0.52 + 0.2 * std::sin(1.08 * 3.4);
       yaw = y0 + (-0.95 - y0) * u; pitch = p0 + (0.4 - p0) * u;
     }
     o.dishAz->rot = euler(0, yaw, 0);
     o.dishEl->rot = euler(pitch, 0, 0);
   });
   w->camera = cameraPath({{.t = 0, .p = {8.8, 2.6, 18.5}, .look = vec3{-2.5, 6.2, -4.5}, .fov = 56, .creep = 0.04},
-                          {.t = 2.7, .p = {3.2, 3.4, 22.6}, .look = vec3{2.2, 5.0, -4.5}, .fov = 56, .move = 2.6, .creep = 0.03, .ease = "soft"}});
+                          {.t = 2.06, .p = {3.6, 3.35, 21.7}, .look = vec3{1.7, 5.2, -4.5}, .fov = 56, .move = 2.0, .creep = 0.03, .ease = "soft"}});
   return w;
 }
 
@@ -1052,17 +1070,23 @@ static std::shared_ptr<World> sneakerShot() {
   Kit k = kitchen(); auto w = k.w;
   w->tick([k](double t, World&) { k.timer03->visible = std::fmod(t, 0.5) < 0.34; });
   burgerOnCounter(*w, {0.95, 0.955, -1.93}, true);
-  auto leo = cast(*w, "leo", {1.55, 0, -0.5});
-  leo->key({.t = 0, .dur = 0, .face = "happy", .pose = "relaxed", .at = vec3{1.55, 0, -0.5}});
-  leo->key({.t = 0.82, .dur = 0.02, .face = "happy", .at = vec3{1.55, 0, -0.5}});
-  leo->key({.t = 0.86, .dur = 0.86, .ease = "linear", .face = "smug", .pose = "relaxed", .gaze = vec2{0.15, -0.2}, .pitch = 0.1, .at = vec3{0.24, 0, -1.36}, .walk = 1});
-  leo->key({.t = 1.72, .dur = 0.18, .face = "smug", .pose = "relaxed", .gaze = vec2{-0.18, -0.22}, .pitch = 0.18, .tilt = -4});
-  leo->key({.t = 2.1, .dur = 0.16, .face = "grin", .gaze = vec2{-0.22, -0.22}, .pitch = 0.14, .tilt = 2, .lean = 3});
-  leo->key({.t = 2.5, .dur = 0.22, .face = "smug", .pose = "relaxed", .gaze = vec2{-0.1, -0.12}, .pitch = 0.04, .tilt = -3});
-  leo->key({.t = 2.95, .dur = 0.28, .face = "smug", .pose = "point", .gaze = vec2{0.05, -0.15}, .tilt = 4, .lean = 2, .handR = vec2{96, -46}});
-  leo->blink({1.2, 2.0, 2.8}); leo->press(2.18, {-0.115, 1.14, -1.885}, 0.20, 0.26, true); leo->live(*w);
-  w->camera = cameraPath({{.t = 0, .p = {-2.3, 1.55, 2.45}, .look = vec3{0.45, 1.3, -1.35}, .fov = 55, .creep = 0.05},
-                          {.t = 3.4, .p = {-1.4, 1.45, 1.85}, .look = vec3{0.2, 1.25, -1.55}, .fov = 55, .move = 2.8, .creep = 0.05, .ease = "soft"}});
+  auto leo = cast(*w, "leo", {1.78, 0, -0.18});
+  leo->key({.t = 0, .dur = 0, .face = "happy", .pose = "relaxed", .at = vec3{1.78, 0, -0.18}});
+  leo->key({.t = 0.50, .dur = 0.02, .face = "happy", .at = vec3{1.78, 0, -0.18}});
+  leo->key({.t = 0.55, .dur = 1.08, .ease = "linear", .face = "smug", .pose = "relaxed", .gaze = vec2{0.15, -0.2}, .pitch = 0.1, .at = vec3{0.24, 0, -1.36}, .walk = 1});
+  leo->key({.t = 1.78, .dur = 0.20, .face = "smug", .pose = "relaxed", .gaze = vec2{-0.18, -0.22}, .pitch = 0.18, .tilt = -4});
+  leo->key({.t = 2.20, .dur = 0.16, .face = "grin", .gaze = vec2{-0.22, -0.22}, .pitch = 0.14, .tilt = 2, .lean = 3});
+  leo->key({.t = 2.68, .dur = 0.22, .face = "smug", .gaze = vec2{-0.1, -0.12}, .pitch = 0.04, .tilt = -3});
+  leo->key({.t = 3.28, .dur = 0.26, .face = "smug", .pose = "point", .gaze = vec2{0.05, -0.15}, .tilt = 4, .lean = 2, .handR = vec2{96, -46}});
+  leo->key({.t = 3.88, .dur = 0.28, .face = "grin", .pose = "relaxed", .gaze = vec2{0.08, -0.18}, .pitch = 0.08, .tilt = -3});
+  leo->key({.t = 4.35, .dur = 0.28, .face = "smug", .pose = "relaxed", .gaze = vec2{0.02, -0.16}, .pitch = 0.06, .tilt = 2});
+  leo->blink({1.2, 2.0, 2.8, 3.7, 4.4});
+  leo->press(2.72, {-0.115, 1.14, -1.885}, 0.20, 0.30, true);
+  leo->press(3.58, {-0.115, 1.14, -1.885}, 0.18, 0.28, true);
+  leo->live(*w);
+  w->camera = cameraPath({{.t = 0, .p = {-2.55, 1.65, 2.95}, .look = vec3{0.65, 1.34, -1.05}, .fov = 55, .creep = 0.04},
+                          {.t = 1.65, .p = {-2.15, 1.55, 2.45}, .look = vec3{0.35, 1.32, -1.38}, .fov = 53, .move = 1.60, .ease = "soft"},
+                          {.t = 4.77, .p = {-0.82, 1.40, 1.48}, .look = vec3{0.02, 1.20, -1.86}, .fov = 47, .move = 3.05, .ease = "soft"}});
   return w;
 }
 
@@ -1073,28 +1097,29 @@ static std::shared_ptr<World> doorPovShot() {
   N timer02 = decal(t02, 0.115, 0.05, {-0.115, 1.32, -1.894}, DecalOpt{.emit = 1.6});
   timer02->visible = false; w->add(timer02);
   // leaking wave ring (one thin ring)
-  addWave(*w, {-0.38, 1.16, -1.84}, {-0.20, 1.62, -1.62}, 1.72, 3.15, 1, 0.06, 0.20, 0.05, "#a9efff");
+  addWave(*w, {-0.38, 1.16, -1.84}, {-0.20, 1.62, -1.62}, 0.55, 1.75, 1, 0.06, 0.20, 0.05, "#a9efff");
   auto leo = cast(*w, "leo", {0.18, 0, -1.36});
   leo->key({.t = 0, .dur = 0, .face = "deadpan", .pose = "relaxed", .yaw = 2.98, .pitch = 0.06, .tilt = -2});
-  leo->key({.t = 0.50, .dur = 0.20, .face = "suspicious", .yaw = 2.92, .pitch = 0.08, .tilt = 1, .lean = 1});
-  leo->key({.t = 1.86, .dur = 0.16, .ease = "back", .face = "surprised", .yaw = 2.78, .pitch = 0.0, .tilt = -5, .lean = -3, .pop = 1});
-  leo->key({.t = 2.30, .dur = 0.30, .face = "suspicious", .pose = "relaxed", .yaw = 2.55, .pitch = 0.1, .tilt = 3, .lean = -1});
-  leo->key({.t = 2.85, .dur = 0.30, .face = "suspicious", .yaw = 2.44, .pitch = 0.08, .tilt = -2});
-  leo->press(0.58, {-0.10, 1.235, -1.885}, 0.10, 0.22, true);
-  leo->press(1.00, {-0.19, 1.16, -1.84}, 0.05, 0.16, true);
-  leo->press(1.24, {-0.189, 1.16, -1.766}, 0.05, 0.12, true);
-  leo->press(1.60, {-0.297, 1.16, -1.573}, 0.06, 0.14, true);
-  leo->press(1.92, {-0.554, 1.16, -1.430}, 0.10, 0.14, true);
-  leo->blink({0.9, 2.1, 2.9});
+  leo->key({.t = 0.26, .dur = 0.16, .face = "suspicious", .yaw = 2.92, .pitch = 0.08, .tilt = 1, .lean = 1});
+  leo->key({.t = 0.58, .dur = 0.16, .ease = "back", .face = "happy", .yaw = 2.84, .pitch = 0.02, .tilt = -4, .lean = -2, .pop = 1});
+  leo->key({.t = 0.90, .dur = 0.20, .face = "grin", .pose = "relaxed", .yaw = 2.76, .pitch = 0.06, .tilt = 3, .lean = 0, .pop = 1});
+  leo->key({.t = 1.32, .dur = 0.22, .face = "suspicious", .yaw = 2.58, .pitch = 0.1, .tilt = 3, .lean = -1});
+  leo->key({.t = 1.72, .dur = 0.26, .face = "surprised", .yaw = 2.48, .pitch = 0.08, .tilt = -2});
+  leo->press(0.16, {-0.10, 1.235, -1.885}, 0.08, 0.14, true);
+  leo->press(0.34, {-0.19, 1.16, -1.84}, 0.05, 0.12, true);
+  leo->press(0.50, {-0.218, 1.16, -1.69}, 0.05, 0.12, true);
+  leo->press(0.76, {-0.36, 1.16, -1.57}, 0.05, 0.13, true);
+  leo->press(0.98, {-0.60, 1.16, -1.40}, 0.09, 0.13, true);
+  leo->blink({0.8, 1.65});
   leo->live(*w);
   w->tick([k, timer02](double t, World&) {
-    k.timer03->visible = (t < 0.66);
-    timer02->visible = (!k.timer03->visible);
-    double ang = -1.3 * sio(seg(t, 0.98, 1.85));
+    k.timer03->visible = (t < 0.30);
+    timer02->visible = (t >= 0.30);
+    double ang = -1.3 * sio(seg(t, 0.32, 1.08));
     k.door->rot = euler(0, ang, 0);
   });
   w->camera = cameraPath({{.t = 0, .p = {-0.42, 1.50, 0.74}, .look = vec3{-0.05, 1.27, -1.88}, .fov = 43, .creep = 0.03},
-                          {.t = 3.3, .p = {-0.30, 1.46, 0.30}, .look = vec3{-0.08, 1.23, -1.88}, .fov = 40, .move = 2.8, .creep = 0.03, .ease = "soft"}});
+                          {.t = 2.12, .p = {-0.28, 1.46, 0.34}, .look = vec3{-0.08, 1.23, -1.88}, .fov = 39, .move = 1.95, .creep = 0.03, .ease = "soft"}});
   return w;
 }
 
@@ -1103,37 +1128,38 @@ static std::shared_ptr<World> screamShot() {
   Out o = outback({0, 0, 0}, false); auto w = o.w;
   vec3 feed{0, 12.05, 4.36};
   w->tick([o](double t, World& W) {
-    double env = sio(seg(t, 0.5, 0.66)) * (1.0 - sio(seg(t, 0.9, 1.5)));
+    double env = sio(seg(t, 1.40, 1.58)) * (1.0 - sio(seg(t, 1.90, 2.42)));
     o.dishEl->rot = euler(0.62 + 0.035 * env * std::sin(t * 44), 0, 0);
     o.dishAz->rot = euler(0, 0.03 * env * std::sin(t * 35 + 1), 0);
-    if (t > 0.48 && t < 0.66) W.flash = std::max(W.flash, 0.3 * std::exp(-std::pow((t - 0.56) / 0.04, 2)));
+    if (t > 1.55 && t < 1.78) W.flash = std::max(W.flash, 0.10 * std::exp(-std::pow((t - 1.63) / 0.035, 2)));
   });
   auto star = std::make_shared<Star>(12, true, "#c8f8ff"); w->add(star->node);
   auto star2 = std::make_shared<Star>(8, true, "#ffe9c2"); w->add(star2->node);
   w->lateTick([star, star2, feed](double t, const World& W) {
-    double k = 1.1 * std::exp(-std::pow((t - 0.55) / 0.075, 2)) + 0.55 * std::exp(-std::pow((t - 1.15) / 0.10, 2));
-    star->show(sat(k), feed, 3.2, W, t * 1.1);
-    star2->show(sat(0.45 * k), vec3{-0.2, 15.8, 3.0}, 2.4, W, t * 0.7);
+    double k = 1.1 * std::exp(-std::pow((t - 1.63) / 0.075, 2)) + 0.55 * std::exp(-std::pow((t - 2.12) / 0.10, 2));
+    star->show(sat(k), feed, 1.25, W, t * 1.1);
+    star2->show(sat(0.45 * k), vec3{-0.2, 15.8, 3.0}, 0.95, W, t * 0.7);
   });
-  addWave(*w, feed, {-3.0, 16.5, -1.0}, 0.55, 2.2, 1, 0.12, 0.5, 0.35, "#aef2ff");
+  addWave(*w, feed, {-3.0, 16.5, -1.0}, 1.55, 2.40, 1, 0.12, 0.5, 0.35, "#aef2ff");
   auto max = cast(*w, "max", {2.0, 0, 10.0});
   auto ivy = cast(*w, "ivy", {2.9, 0, 9.7});
   max->key({.t = 0, .dur = 0, .face = "content", .pose = "relaxed", .gaze = vec2{0.1, 0.6}});
-  max->key({.t = 0.48, .dur = 0.12, .ease = "back", .face = "surprised", .pose = "relaxed", .gaze = vec2{0.15, 0.5}, .pitch = -0.1, .pop = 1});
-  max->key({.t = 0.78, .dur = 0.14, .ease = "back", .face = "terror", .pose = "armsUp", .gaze = vec2{0.15, 0.35}, .tilt = -4, .lean = -5, .shake = 0.5, .pop = 1});
-  max->key({.t = 1.35, .dur = 0.2, .face = "terror", .pose = "armsUp", .tilt = 4, .lean = -6, .shake = 0.65, .pop = 0.5});
-  max->key({.t = 2.0, .dur = 0.25, .face = "panic", .pose = "armsUp", .tilt = -5, .lean = -5, .shake = 0.5});
-  max->blink({0.35}); max->live(*w);
+  max->key({.t = 1.42, .dur = 0.12, .ease = "back", .face = "surprised", .pose = "relaxed", .gaze = vec2{0.15, 0.5}, .pitch = -0.1, .pop = 1});
+  max->key({.t = 1.68, .dur = 0.14, .ease = "back", .face = "terror", .pose = "armsUp", .gaze = vec2{0.15, 0.35}, .tilt = -4, .lean = -5, .shake = 0.5, .pop = 1});
+  max->key({.t = 2.06, .dur = 0.18, .face = "terror", .pose = "armsUp", .tilt = 4, .lean = -6, .shake = 0.65, .pop = 0.5});
+  max->key({.t = 2.30, .dur = 0.16, .face = "panic", .pose = "armsUp", .tilt = -5, .lean = -5, .shake = 0.5});
+  max->blink({1.30}); max->live(*w);
   ivy->key({.t = 0, .dur = 0, .face = "content", .pose = "relaxed", .gaze = vec2{-0.1, 0.6}});
-  ivy->key({.t = 0.52, .dur = 0.12, .ease = "back", .face = "surprised", .pose = "relaxed", .gaze = vec2{-0.1, 0.5}, .pitch = -0.1, .pop = 1});
-  ivy->key({.t = 0.82, .dur = 0.14, .ease = "back", .face = "terror", .pose = "armsUp", .gaze = vec2{-0.1, 0.35}, .tilt = 4, .lean = -5, .shake = 0.5, .pop = 1});
-  ivy->key({.t = 1.38, .dur = 0.2, .face = "terror", .pose = "armsUp", .tilt = -3, .lean = -6, .shake = 0.65, .pop = 0.5});
-  ivy->key({.t = 2.05, .dur = 0.25, .face = "panic", .pose = "armsUp", .tilt = 5, .lean = -5, .shake = 0.5});
-  ivy->blink({0.38}); ivy->live(*w);
+  ivy->key({.t = 1.46, .dur = 0.12, .ease = "back", .face = "surprised", .pose = "relaxed", .gaze = vec2{-0.1, 0.5}, .pitch = -0.1, .pop = 1});
+  ivy->key({.t = 1.72, .dur = 0.14, .ease = "back", .face = "terror", .pose = "armsUp", .gaze = vec2{-0.1, 0.35}, .tilt = 4, .lean = -5, .shake = 0.5, .pop = 1});
+  ivy->key({.t = 2.10, .dur = 0.18, .face = "terror", .pose = "armsUp", .tilt = -3, .lean = -6, .shake = 0.65, .pop = 0.5});
+  ivy->key({.t = 2.32, .dur = 0.16, .face = "panic", .pose = "armsUp", .tilt = 5, .lean = -5, .shake = 0.5});
+  ivy->blink({1.32}); ivy->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {7.8, 2.2, 17.5}, .look = vec3{0.6, 6.8, 0.0}, .fov = 56, .creep = 0.04},
-                          {.t = 0.45, .p = {6.4, 2.5, 15.6}, .look = vec3{0.5, 5.6, 2.0}, .fov = 50, .move = 0.35, .ease = "soft"},
-                          {.t = 1.35, .p = {4.3, 1.65, 14.4}, .look = vec3{2.45, 1.55, 9.9}, .fov = 44, .move = 0.85, .ease = "soft"},
-                          {.t = 2.7, .p = {3.9, 1.6, 13.6}, .look = vec3{2.45, 1.55, 9.9}, .fov = 42, .move = 1.2, .creep = 0.04, .ease = "soft"}});
+                          {.t = 0.95, .p = {6.8, 2.4, 16.2}, .look = vec3{0.55, 6.0, 1.0}, .fov = 54, .move = 0.9, .ease = "soft"},
+                          {.t = 1.65, .p = {6.30, 2.50, 15.8}, .look = vec3{1.20, 4.20, 4.0}, .fov = 58, .move = 0.70, .ease = "soft"},
+                          {.t = 2.20, .p = {4.35, 1.75, 14.5}, .look = vec3{2.45, 1.55, 9.9}, .fov = 45, .move = 0.56, .ease = "soft"},
+                          {.t = 2.48, .p = {4.15, 1.65, 14.4}, .look = vec3{2.45, 1.55, 9.9}, .fov = 44, .move = 0.30, .ease = "soft"}});
   return w;
 }
 
@@ -1144,39 +1170,44 @@ static std::shared_ptr<World> culpritShot() {
   w->tick([k](double t, World&) { k.timer03->visible = std::fmod(t, 0.5) < 0.34; });
   vec3 pB{0.52, 1.08, -0.68};
   N bh = burgerOnly(); bh->pos = pB; bh->scl = {0.95, 0.95, 0.95}; w->add(bh);
-  // accusing arm of the red-haired scientist entering from the left foreground
-  auto arm = makeArm(*w, "#2f8a7a", true);
-  w->tick([arm](double t, World&) {
-    double k = (t > 0.55 && t < 1.3) ? std::sin((t - 0.55) / 0.75 * PI) : 0.0;
-    double jab = 0.045 * k * std::max(0.0, std::sin((t - 0.55) * 17.0));
-    arm->pos = {0.16 + jab, 1.37 + 0.015 * std::sin(t * 11) + 0.025 * k, -0.60 - jab * 0.5};
-    arm->rot = euler(0.10, 0.18, -1.15);
-  });
   auto leo = cast(*w, "leo", {0.82, 0, -0.95});
   leo->key({.t = 0, .dur = 0, .face = "happy", .pose = "relaxed", .gaze = vec2{0.1, 0.05}, .gripR = pB});
-  leo->key({.t = 0.42, .dur = 0.14, .ease = "back", .face = "surprised", .pose = "relaxed", .gaze = vec2{-0.15, 0.1}, .yaw = -0.22, .tilt = -4, .gripR = pB, .pop = 1});
-  leo->key({.t = 0.82, .dur = 0.26, .face = "nervous", .gaze = vec2{-0.25, 0.05}, .yaw = -0.28, .tilt = 3, .sweat = 1, .shake = 0.4, .gripR = pB});
-  leo->key({.t = 1.25, .dur = 0.26, .face = "grin", .gaze = vec2{-0.15, 0.0}, .yaw = -0.18, .tilt = 5, .lean = -2, .sweat = 0.8, .shake = 0.2, .gripR = pB, .pop = 1});
-  leo->key({.t = 1.68, .dur = 0.24, .face = "smug", .gaze = vec2{-0.1, 0.0}, .yaw = -0.12, .tilt = -4, .sweat = 0.5, .shake = 0.0, .gripR = pB});
-  leo->blink({0.35, 1.15}); leo->live(*w);
-  w->camera = cameraPath({{.t = 0, .p = {0.60, 1.48, 4.0}, .look = vec3{0.78, 1.45, -0.9}, .fov = 45, .creep = 0.05},
-                          {.t = 1.98, .p = {0.66, 1.47, 3.72}, .look = vec3{0.78, 1.45, -0.9}, .fov = 44, .move = 1.75, .creep = 0.05, .ease = "soft"}});
+  leo->key({.t = 1.15, .dur = 0.14, .ease = "back", .face = "surprised", .pose = "relaxed", .gaze = vec2{-0.15, 0.1}, .yaw = -0.22, .tilt = -4, .gripR = pB, .pop = 1});
+  leo->key({.t = 1.65, .dur = 0.26, .face = "nervous", .gaze = vec2{-0.25, 0.05}, .yaw = -0.28, .tilt = 3, .sweat = 1, .shake = 0.4, .gripR = pB});
+  leo->key({.t = 2.42, .dur = 0.26, .face = "grin", .gaze = vec2{-0.15, 0.0}, .yaw = -0.18, .tilt = 5, .lean = -2, .sweat = 0.8, .shake = 0.2, .gripR = pB, .pop = 1});
+  leo->key({.t = 3.18, .dur = 0.26, .face = "nervous", .gaze = vec2{-0.18, 0.02}, .yaw = -0.22, .tilt = -3, .sweat = 0.6, .shake = 0.2, .gripR = pB});
+  leo->key({.t = 3.62, .dur = 0.26, .face = "smug", .gaze = vec2{-0.1, 0.0}, .yaw = -0.12, .tilt = 3, .sweat = 0.45, .shake = 0.0, .gripR = pB});
+  leo->blink({0.55, 1.5, 2.8}); leo->live(*w);
+  w->camera = cameraPath({{.t = 0, .p = {0.60, 1.48, 4.0}, .look = vec3{0.78, 1.45, -0.9}, .fov = 45, .creep = 0.04},
+                          {.t = 1.95, .p = {0.64, 1.46, 3.72}, .look = vec3{0.78, 1.44, -0.9}, .fov = 43, .move = 1.85, .ease = "soft"},
+                          {.t = 4.03, .p = {0.72, 1.42, 3.22}, .look = vec3{0.80, 1.41, -0.9}, .fov = 41, .move = 2.0, .ease = "soft"}});
   return w;
 }
 
 // ------------------------------------------------------------------ 19. leak close insert
 static std::shared_ptr<World> leakShot() {
   Kit k = kitchen(); auto w = k.w;
-  openDoor(*w, k.door, 0.95, 1.35, -1.12);
-  w->tick([k](double t, World&) { k.timer03->visible = std::fmod(t, 0.52) < 0.36; });
-  addWave(*w, {-0.35, 1.16, -1.86}, {-0.18, 1.42, -1.55}, 2.15, 3.5, 1, 0.06, 0.16, 0.08, "#a9efff");
+  openDoor(*w, k.door, 0.35, 0.50, -1.2);
+  Tex t02 = texTimer("0:02"), t01 = texTimer("0:01"), t00 = texTimer("0:00");
+  N timer02 = decal(t02, 0.115, 0.05, {-0.115, 1.32, -1.894}, DecalOpt{.emit = 1.6});
+  N timer01 = decal(t01, 0.115, 0.05, {-0.115, 1.32, -1.894}, DecalOpt{.emit = 1.6});
+  N timer00 = decal(t00, 0.115, 0.05, {-0.115, 1.32, -1.894}, DecalOpt{.emit = 1.6});
+  w->add(timer02); w->add(timer01); w->add(timer00);
+  w->tick([k, timer02, timer01, timer00](double t, World&) {
+    k.timer03->visible = false;
+    timer02->visible = (t < 1.35);
+    timer01->visible = (t >= 1.35 && t < 2.65);
+    timer00->visible = (t >= 2.65);
+  });
+  addWave(*w, {-0.35, 1.16, -1.86}, {-0.18, 1.42, -1.55}, 1.35, 3.10, 1, 0.06, 0.16, 0.08, "#a9efff");
   auto star = std::make_shared<Star>(6, true, "#bff4ff"); w->add(star->node);
   w->lateTick([star](double t, const World& W) {
-    double k = 0.35 + 0.12 * std::sin(t * 5.0) + 0.35 * std::exp(-std::pow((t - 2.2) / 0.1, 2));
-    star->show(sat(k), vec3{-0.42, 1.16, -1.80}, 0.5, W, t * 0.8);
+    double k = 0.32 + 0.08 * std::sin(t * 5.0) + 0.30 * std::exp(-std::pow((t - 1.55) / 0.10, 2));
+    star->show(sat(k), vec3{-0.42, 1.16, -1.80}, 0.36, W, t * 0.8);
   });
-  w->camera = cameraPath({{.t = 0, .p = {0.55, 1.3, -0.6}, .look = vec3{-0.25, 1.18, -1.9}, .fov = 46, .creep = 0.04},
-                          {.t = 3.5, .p = {0.38, 1.27, -0.76}, .look = vec3{-0.3, 1.17, -1.88}, .fov = 42, .move = 2.9, .creep = 0.04, .ease = "soft"}});
+  w->camera = cameraPath({{.t = 0, .p = {0.62, 1.32, -0.52}, .look = vec3{-0.25, 1.18, -1.9}, .fov = 46, .creep = 0.04},
+                          {.t = 1.10, .p = {0.52, 1.30, -0.64}, .look = vec3{-0.27, 1.18, -1.9}, .fov = 44, .move = 1.05, .ease = "soft"},
+                          {.t = 3.92, .p = {0.32, 1.25, -0.86}, .look = vec3{-0.32, 1.16, -1.9}, .fov = 40, .move = 2.85, .ease = "soft"}});
   return w;
 }
 
@@ -1189,15 +1220,15 @@ static std::shared_ptr<World> spaceShot() {
   auto star = std::make_shared<Star>(12, true, "#c8f8ff"); w->add(star->node);
   w->lateTick([star, feed](double t, const World& W) {
     double k = 1.0 * std::exp(-std::pow((t - 1.42) / 0.10, 2)) + 0.5 * std::exp(-std::pow((t - 1.85) / 0.14, 2));
-    star->show(sat(k), feed, 3.0, W, t * 0.8);
+    star->show(sat(k), feed, 1.2, W, t * 0.8);
   });
   w->tick([o](double t, World& W) {
     double u = sio(seg(t, 1.35, 1.6));
     o.dishEl->rot = euler(0.62 + 0.025 * u + 0.008 * std::sin(t * 9.0) * u, 0, 0);
-    if (t > 1.35 && t < 1.6) W.flash = std::max(W.flash, 0.18 * std::exp(-std::pow((t - 1.45) / 0.05, 2)));
+    if (t > 1.35 && t < 1.6) W.flash = std::max(W.flash, 0.12 * std::exp(-std::pow((t - 1.45) / 0.05, 2)));
   });
   w->camera = cameraPath({{.t = 0, .p = {1.8, 1.9, 25.0}, .look = vec3{0.2, 6.6, -5.0}, .fov = 56, .creep = 0.04},
-                          {.t = 3.3, .p = {1.0, 2.8, 22.8}, .look = vec3{0.2, 6.6, -5.0}, .fov = 56, .move = 2.8, .creep = 0.05, .ease = "soft"}});
+                          {.t = 3.10, .p = {1.10, 2.72, 23.0}, .look = vec3{0.2, 6.6, -5.0}, .fov = 56, .move = 2.8, .creep = 0.04, .ease = "soft"}});
   return w;
 }
 
@@ -1244,7 +1275,7 @@ static std::shared_ptr<World> screensShot() {
   ivy->key({.t = 0.8, .dur = 0.25, .face = "surprised", .pose = "relaxed", .gaze = vec2{0.1, 0.45}, .pitch = -0.06, .tilt = 0});
   ivy->blink({0.6}); ivy->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {0.80, 1.75, 2.88}, .look = vec3{-0.15, 2.02, -2.5}, .fov = 46, .creep = 0.04},
-                          {.t = 1.1, .p = {0.64, 1.71, 2.55}, .look = vec3{-0.15, 2.02, -2.5}, .fov = 45, .move = 0.95, .creep = 0.04, .ease = "soft"}});
+                          {.t = 1.15, .p = {0.64, 1.70, 2.52}, .look = vec3{-0.15, 2.02, -2.5}, .fov = 45, .move = 1.0, .creep = 0.04, .ease = "soft"}});
   return w;
 }
 
@@ -1257,7 +1288,7 @@ static std::shared_ptr<World> theoriesShot() {
   max->key({.t = 0.82, .dur = 0.22, .face = "suspicious", .pose = "point", .gaze = vec2{-0.2, 0.35}, .yaw = -0.45, .handR = vec2{108, -28}});
   max->blink({0.5}); max->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {-0.15, 2.08, 2.75}, .look = vec3{-2.55, 2.0, -2.55}, .fov = 44, .creep = 0.04},
-                          {.t = 1.1, .p = {-0.42, 2.02, 2.35}, .look = vec3{-2.55, 2.0, -2.55}, .fov = 43, .move = 0.95, .creep = 0.04, .ease = "soft"}});
+                          {.t = 1.08, .p = {-0.42, 2.02, 2.35}, .look = vec3{-2.55, 2.0, -2.55}, .fov = 43, .move = 0.98, .creep = 0.04, .ease = "soft"}});
   return w;
 }
 
@@ -1273,7 +1304,7 @@ static std::shared_ptr<World> waitingShot() {
   leo->key({.t = 1.2, .dur = 0.22, .face = "suspicious", .pose = "point", .gaze = vec2{0.1, -0.2}, .pitch = 0.14, .shake = 0.5, .handR = vec2{100, -48}});
   leo->blink({0.5, 1.1}); leo->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {-1.95, 1.44, 2.1}, .look = vec3{0.15, 1.3, -1.8}, .fov = 52, .creep = 0.05},
-                          {.t = 1.6, .p = {-1.6, 1.41, 1.75}, .look = vec3{0.12, 1.28, -1.8}, .fov = 51, .move = 1.3, .creep = 0.05, .ease = "soft"}});
+                          {.t = 1.66, .p = {-1.57, 1.41, 1.71}, .look = vec3{0.12, 1.28, -1.8}, .fov = 51, .move = 1.38, .creep = 0.05, .ease = "soft"}});
   return w;
 }
 
@@ -1294,7 +1325,7 @@ static std::shared_ptr<World> timerInsertShot() {
     k.timer03->visible = t < 0.36; timer02->visible = t >= 0.36;
   });
   w->camera = cameraPath({{.t = 0, .p = {-0.42, 1.50, 0.62}, .look = vec3{-0.04, 1.26, -1.88}, .fov = 39, .creep = 0.03},
-                          {.t = 0.9, .p = {-0.34, 1.48, 0.36}, .look = vec3{-0.06, 1.25, -1.88}, .fov = 37, .move = 0.85, .creep = 0.03, .ease = "soft"}});
+                          {.t = 0.92, .p = {-0.33, 1.48, 0.34}, .look = vec3{-0.06, 1.25, -1.88}, .fov = 37, .move = 0.87, .creep = 0.03, .ease = "soft"}});
   return w;
 }
 
@@ -1304,7 +1335,7 @@ static std::shared_ptr<World> doorOpenShot() {
   Tex t02 = texTimer("0:02");
   N timer02 = decal(t02, 0.115, 0.05, {-0.115, 1.32, -1.894}, DecalOpt{.emit = 1.6});
   timer02->visible = false; w->add(timer02);
-  addWave(*w, {-0.38, 1.16, -1.84}, {-0.20, 1.62, -1.62}, 0.62, 1.45, 1, 0.06, 0.20, 0.05, "#a9efff");
+  addWave(*w, {-0.38, 1.16, -1.84}, {-0.20, 1.62, -1.62}, 0.58, 1.25, 1, 0.06, 0.20, 0.05, "#a9efff");
   auto leo = cast(*w, "leo", {0.18, 0, -1.36});
   leo->key({.t = 0, .dur = 0, .face = "deadpan", .pose = "relaxed", .yaw = 2.96, .pitch = 0.06, .tilt = -2});
   leo->key({.t = 0.30, .dur = 0.18, .face = "suspicious", .yaw = 2.90, .pitch = 0.08, .tilt = 2, .lean = 3});
@@ -1344,7 +1375,7 @@ static std::shared_ptr<World> screamCloseShot() {
   ivy->key({.t = 0.74, .dur = 0.16, .face = "terror", .pose = "armsUp", .tilt = 4, .lean = -5, .shake = 0.65, .pop = 0.4});
   ivy->blink({0.12}); ivy->live(*w);
   w->camera = cameraPath({{.t = 0, .p = {0.10, 1.54, 2.15}, .look = vec3{0.02, 1.55, -1.25}, .fov = 50, .creep = 0.04},
-                          {.t = 1.0, .p = {0.08, 1.52, 1.95}, .look = vec3{0.02, 1.55, -1.25}, .fov = 49, .move = 0.85, .creep = 0.04, .ease = "soft"}});
+                          {.t = 0.82, .p = {0.08, 1.52, 1.93}, .look = vec3{0.02, 1.55, -1.25}, .fov = 49, .move = 0.72, .creep = 0.04, .ease = "soft"}});
   return w;
 }
 
@@ -1354,11 +1385,12 @@ static std::shared_ptr<World> loopShot() {
   vec3 feed{0, 12.05, 4.36};
   auto star = std::make_shared<Star>(12, true, "#c8f8ff"); w->add(star->node);
   w->lateTick([star, feed](double t, const World& W) {
-    double k = 0.9 * std::exp(-std::pow((t - 0.35) / 0.12, 2)) + 0.5 * std::exp(-std::pow((t - 0.75) / 0.12, 2));
-    star->show(sat(k), feed, 3.2, W, t * 0.9);
+    double k = 0.75 * std::exp(-std::pow((t - 0.12) / 0.06, 2)) + 0.4 * std::exp(-std::pow((t - 0.21) / 0.06, 2));
+    star->show(sat(k), feed, 1.05, W, t * 0.9);
   });
   w->lamps.push_back({feed, hex("#9fe9ff"), 2.4, 10});
-  w->camera = cameraPath({{.t = 0, .p = {8.6, 1.9, 20.6}, .look = vec3{0.0, 6.9, 0.0}, .fov = 58}});
+  w->camera = cameraPath({{.t = 0, .p = {8.6, 1.9, 20.6}, .look = vec3{0.0, 6.9, 0.0}, .fov = 58},
+                          {.t = 0.25, .p = {8.58, 1.92, 20.5}, .look = vec3{0.0, 6.9, 0.0}, .fov = 58, .move = 0.25}});
   return w;
 }
 
@@ -1367,33 +1399,33 @@ static std::shared_ptr<World> loopShot() {
 RK_SCENE(parkes) {
   Film f = joinShots({
     {"hook", 2.70, hookShot},
-    {"seventeen", 3.00, seventeenShot},
-    {"listen", 2.90, listenShot},
-    {"blip", 1.40, blipShot},
-    {"screen", 2.70, screenShot},
-    {"calendar", 2.20, calendarShot},
-    {"highfive", 1.80, highfiveShot},
-    {"lightning", 2.60, lightningShot},
-    {"focus", 3.50, focusShot},
-    {"monitor", 4.10, monitorShot},
-    {"freq", 1.70, freqShot},
-    {"rush", 2.10, rushShot},
-    {"cook", 2.80, cookShot},
-    {"slew", 2.70, slewShot},
-    {"sneaker", 3.40, sneakerShot},
-    {"doorpov", 3.30, doorPovShot},
-    {"scream", 2.70, screamShot},
-    {"culprit", 1.90, culpritShot},
-    {"leak", 3.50, leakShot},
-    {"space", 3.30, spaceShot},
+    {"seventeen", 3.15, seventeenShot},
+    {"listen", 3.00, listenShot},
+    {"blip", 1.60, blipShot},
+    {"screen", 2.55, screenShot},
+    {"calendar", 2.25, calendarShot},
+    {"highfive", 1.95, highfiveShot},
+    {"lightning", 2.80, lightningShot},
+    {"focus", 3.60, focusShot},
+    {"monitor", 3.71, monitorShot},
+    {"freq", 2.09, freqShot},
+    {"rush", 1.66, rushShot},
+    {"cook", 3.63, cookShot},
+    {"slew", 2.06, slewShot},
+    {"sneaker", 4.77, sneakerShot},
+    {"doorpov", 2.12, doorPovShot},
+    {"scream", 2.48, screamShot},
+    {"culprit", 4.03, culpritShot},
+    {"leak", 3.92, leakShot},
+    {"space", 3.10, spaceShot},
     {"papers", 1.10, papersShot},
-    {"screens", 1.10, screensShot},
-    {"theories", 1.10, theoriesShot},
-    {"waiting", 1.60, waitingShot},
-    {"timer", 0.90, timerInsertShot},
+    {"screens", 1.15, screensShot},
+    {"theories", 1.08, theoriesShot},
+    {"waiting", 1.66, waitingShot},
+    {"timer", 0.92, timerInsertShot},
     {"dooropen", 1.30, doorOpenShot},
-    {"screamclose", 1.00, screamCloseShot},
-    {"loop", 1.10, loopShot},
+    {"screamclose", 0.82, screamCloseShot},
+    {"loop", 0.25, loopShot},
   });
   return f;
 }
