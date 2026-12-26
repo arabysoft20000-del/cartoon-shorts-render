@@ -965,6 +965,29 @@ std::map<std::string, Cast> libraryCasts() {
     l.skirt("#2f6b4f", 158); add(l, {"shopper_woman"}); }
   { Lib l("c100_commuter_man", "#6c7178"); l.hair(HS::Short, HAIR_BLACK);
     auto o = suit("#6c7178", "#f1efe8", "#3f6ab0", "#4a4f56", 3, "#23262e"); o.buttons = "#3f444a"; o.btnR = 4.0; l.outfit(o); add(l, {"commuter_man"}); }
+
+  // ---------------------------------------------------------------- Kamal: five Egyptian people for the short "Kamal"
+  // Kamal now: a tired man in his forties, salt-and-pepper hair, stubble, a worn olive cardigan.
+  { Lib l("kamal", "#c68c61", 58, 66, 71, 186, 228); l.hair(HS::Short, HAIR_GREYBROWN).facial(Beard::Stubble, Mo::Regular, HAIR_BEARD_DARK, &HAIR_DGREY);
+    l.face(28, 2, 1.0, -4, 4);
+    auto o = knit("#5d4a38", "#cdb58c", "#8c7450", 3, "#292c38", 34); o.pattern = 4; o.pcol = "#46382b"; o.pstep = 17; o.pocket = true; o.chestPocket = true; o.belt = "#3a2e24"; o.buckle = "#b08a3c"; o.beltY = 150; l.outfit(o); add(l, {"kamal"}); }
+  // Kamal in the warm memory: younger, clean-shaven, a bright teal cardigan over cream.
+  { Lib l("kamal_young", "#cb9367", 55, 62, 64, 186, 234); l.hair(HS::Short, HAIR_BLACK).facial(Beard::Stubble, Mo::None, HAIR_BLACK);
+    l.face(29, 2, 1.08, -9, 3);
+    auto o = knit("#357c8c", "#f3e8d0", "#d9b46a", 3, "#263445", 36); o.pocket = true; o.chestPocket = true; l.outfit(o); add(l, {"kamal_young"}); }
+  // The merchant: tall and slim, a dark plum coat with gold buttons, gold spectacles, a neat goatee.
+  { Lib l("merchant", "#c9a585", 48, 54, 58, 190, 246); l.hair(HS::Short, HAIR_BLACK).facial(Beard::Goatee, Mo::Regular, HAIR_BLACK).glasses("#c9a24a", 25, 3.6);
+    l.face(30, 1, 1.0, -5, 2);
+    auto o = suit("#241a34", "#ece2ca", "#a07c34", "#d4ac52", 4, "#150f1f"); o.pattern = 4; o.pcol = "#3b2d54"; o.pstep = 18; o.pocket = true; o.belt = "#150f1f"; o.buckle = "#d4ac52"; o.beltY = 142; l.outfit(o); add(l, {"merchant"}); }
+  // The daughter: long dark hair, a peach dotted blouse, blue jeans.
+  { Lib l("daughter", "#d39b6e", 46, 56, 67, 226, 208); l.c.body.cr = 0.8; l.c.body.ch = 0.08; l.hair(HS::Long, HAIR_DARK);
+    l.face(29, 3, 1.14, -9, 3);
+    auto o = tee("#d98b70", "#f6e8cf", "#35506a"); o.pattern = 5; o.pcol = "#f2c2aa"; o.pstep = 22; l.outfit(o); add(l, {"daughter"}); }
+  // The wife: a warm bun, a deep teal cardigan and a long terracotta skirt.
+  { Lib l("wife", "#c98e65", 52, 66, 78, 218, 212); l.c.body.cr = 0.8; l.c.body.ch = 0.1; l.hair(HS::Bun, HAIR_BROWN);
+    l.face(29, 2, 1.08, -8, 4);
+    auto o = knit("#2f7f79", "#f0e5c9", "#d9b25a", 3, "#7a3d34", 30); o.pocket = true; l.outfit(o);
+    l.skirt("#9c4a3a", 152, "", 1.02); add(l, {"wife"}); }
   return m;
 }
 }  // namespace rk::people

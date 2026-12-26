@@ -22,6 +22,10 @@ on:
         description: "Optional voice file path inside the repo (mp3/wav)"
         default: ""
         required: false
+      stills_times:
+        description: "Comma-separated still times (shot:second or seconds); empty skips the stills job"
+        default: ""
+        required: false
 
 permissions:
   contents: read
@@ -32,6 +36,7 @@ concurrency:
 
 env:
   EGL_PLATFORM: surfaceless
+  LIBGL_ALWAYS_SOFTWARE: '1'
   SCENE: ${{ inputs.scene || 'films/test_film.cpp' }}
   HALF: ${{ inputs.half || 'false' }}
   CHUNKS: ${{ inputs.chunks || '20' }}
@@ -78,11 +83,42 @@ jobs:
           if-no-files-found: error
           retention-days: 3
 
+  stills:
+    name: preview stills
+    if: ${{ inputs.stills_times != null && inputs.stills_times != '' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install build dependencies
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq --no-install-recommends clang libegl-dev libopengl-dev zlib1g-dev libegl1 libegl-mesa0 libgl1-mesa-dri ffmpeg fonts-dejavu-core
+
+      - name: Cache engine objects
+        uses: actions/cache@v4
+        with:
+          path: cartoon-shorts/engine/build
+          key: cs-engine-${{ runner.os }}-${{ hashFiles('cartoon-shorts/engine/src/**', 'cartoon-shorts/engine/assets/**') }}
+          restore-keys: cs-engine-${{ runner.os }}-
+
+      - name: Render preview stills
+        env:
+          STILLS: ${{ inputs.stills_times }}
+        run: python3 cartoon-shorts/scripts/short.py stills "$SCENE" "$STILLS"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: preview-stills
+          path: films/out/*/stills/
+          if-no-files-found: error
+
   render:
     name: chunk ${{ matrix.chunk }}
     needs: prepare
     runs-on: ubuntu-24.04
-    timeout-minutes: 30
+    timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
@@ -154,10 +190,10 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Install ffmpeg
+      - name: Install ffmpeg and fonts
         run: |
           sudo apt-get update -qq
-          sudo apt-get install -y -qq --no-install-recommends ffmpeg
+          sudo apt-get install -y -qq --no-install-recommends ffmpeg fonts-dejavu-core
 
       - name: Download chunks
         uses: actions/download-artifact@v4
@@ -189,6 +225,13 @@ jobs:
           else
             mv out/silent.mp4 "$OUT"
           fi
+          ASS="$(dirname "$SCENE")/${STEM}_captions.ass"
+          if [ -f "$ASS" ]; then
+            echo "burning word-by-word captions from $ASS"
+            ffmpeg -v error -y -i "$OUT" -vf "ass=$ASS" -c:v libx264 -crf 18 -preset medium -c:a copy -movflags +faststart out/captioned.mp4
+            mv out/captioned.mp4 "$OUT"
+          fi
+          rm -f out/silent.mp4
           ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=width,height,nb_read_frames:format=duration,size -of default=nw=1 "$OUT"
           GOT=$(ffprobe -v error -count_frames -select_streams v:0 -show_entries stream=nb_read_frames -of csv=p=0 "$OUT")
           echo "expected $TOTAL frames, got $GOT frames"

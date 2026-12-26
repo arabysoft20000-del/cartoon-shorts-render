@@ -1,0 +1,30 @@
+# Kamal - exact shot lengths derived from Kamal_Words_Timestamps.txt (123 words, 0.000-50.840; voice 51.216 s)
+# name  seconds  speed   # film range / words
+shopOpen         2.180   1   # 0.000-2.180  words 1-6
+fifty            1.920   1   # 2.180-4.100  words 7-9
+merchantWarn     3.390   1   # 4.100-7.490  words 10-16
+kamalChoice      2.690   1   # 7.490-10.180  words 17-22
+merchantAsk      1.980   1   # 10.180-12.160  words 23-30
+kamalSilent      1.240   1   # 12.160-13.400  words 31-33
+signLeave        0.920   1   # 13.400-14.320  words 34
+payDebts         0.870   1   # 14.320-15.190  words 35-36
+sleep            1.340   1   # 15.190-16.530  words 37-38
+daughterArrives  2.070   1   # 16.530-18.600  words 39-44
+daughterAsk      3.430   1   # 18.600-22.030  words 45-53
+kamalLooks       1.450   1   # 22.030-23.480  words 54-56
+emptyMind        1.760   1   # 23.480-25.240  words 57-60
+runRain          1.350   1   # 25.240-26.590  words 61-64
+bangDoor         1.850   1   # 26.590-28.440  words 65-68
+plead            2.480   1   # 28.440-30.920  words 69-72
+tooLate          2.420   1   # 30.920-33.340  words 73-78
+whoBought        1.040   1   # 33.340-34.380  words 79-81
+goldWoman        2.040   1   # 34.380-36.420  words 82-87
+homeReturn       1.280   1   # 36.420-37.700  words 88-90
+firstLook        1.500   1   # 37.700-39.200  words 91-94
+emptyWrist       2.320   1   # 39.200-41.520  words 95-98
+youBought        1.690   1   # 41.520-43.210  words 99-101
+wifeTruth        2.600   1   # 43.210-45.810  words 102-110
+whatDidISay      1.150   1   # 45.810-46.960  words 111-114
+sheSaid          1.460   1   # 46.960-48.420  words 115-116
+memory           2.420   1   # 48.420-50.840  words 117-123
+loop             0.376   0.001   # 50.840-51.216  words no words
