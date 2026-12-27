@@ -1427,7 +1427,7 @@ std::shared_ptr<World> finaleLoopShot() {
   w.lateTick([=](double t, World& q) { star->show(flashAt(t, 0.52), {21.2, 0.8, -1.5}, 0.7, q); });
   flipBoards(w, st, 1.0);
   w.tick([=](double t, World& q) {
-    q.flash = std::max(q.flash, clamp(1 - t * 3, 0, 1) * 0.45);
+    q.flash = std::max(q.flash, 0.12 * flashAt(t, 0.52));
     if (st.winPlane) {
       double sc = track({{1.0, 0.0}, {1.25, 1.25}, {1.45, 1.0}}, t);
       st.winPlane->scl = {sc, sc, 1};
