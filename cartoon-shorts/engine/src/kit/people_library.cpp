@@ -988,6 +988,45 @@ std::map<std::string, Cast> libraryCasts() {
     l.face(29, 2, 1.08, -8, 4);
     auto o = knit("#2f7f79", "#f0e5c9", "#d9b25a", 3, "#7a3d34", 30); o.pocket = true; l.outfit(o);
     l.skirt("#9c4a3a", 152, "", 1.02); add(l, {"wife"}); }
+
+  // ---------------------------------------------------------------- Barbados 1994: two island teams, coaches and a fan
+  // Barbados kit: royal blue with yellow trim. Grenada kit: red with green trim.
+  { Lib l("bar_def", "#8d5a3b", 56, 62, 66, 186, 234); l.hair(HS::Short, HAIR_BLACK).facial(Beard::Stubble, Mo::Regular, HAIR_BLACK);
+    l.face(29, 1, 1.05, -6, 2);
+    auto o = tee("#1f57c3", "#1f57c3"); o.collar = 2; o.pattern = 2; o.pcol = "#f7c948"; o.pstep = 22; l.outfit(o); add(l, {"bar_def"}); }
+  { Lib l("bar_cap", "#7a4a30", 58, 66, 71, 188, 232); l.hair(HS::Short, HAIR_BLACK).facial(Beard::Stubble, Mo::Regular, HAIR_BEARD_DARK);
+    l.face(30, 1, 1.0, -7, 1);
+    auto o = tee("#1f57c3", "#1f57c3"); o.collar = 2; o.pattern = 2; o.pcol = "#f7c948"; o.pstep = 22; l.outfit(o); add(l, {"bar_cap"}); }
+  { Lib l("bar_out1", "#a56b45", 55, 61, 65, 185, 236); l.hair(HS::Fringe, HAIR_DARK);
+    l.face(29, 2, 1.06, -5, 3);
+    auto o = tee("#1f57c3", "#1f57c3"); o.collar = 2; o.pattern = 2; o.pcol = "#f7c948"; o.pstep = 22; l.outfit(o); add(l, {"bar_out1"}); }
+  { Lib l("bar_out2", "#6e4228", 56, 62, 66, 187, 233); l.hair(HS::Wild, HAIR_BLACK);
+    l.face(28, 1, 1.04, -6, 2);
+    auto o = tee("#1f57c3", "#1f57c3"); o.collar = 2; o.pattern = 2; o.pcol = "#f7c948"; o.pstep = 22; l.outfit(o); add(l, {"bar_out2"}); }
+  { Lib l("bar_keep", "#96603c", 57, 63, 67, 186, 234); l.hair(HS::Short, HAIR_BROWN);
+    l.face(29, 1, 1.05, -6, 2);
+    auto o = tee("#f7c948", "#f7c948"); o.collar = 2; o.pattern = 2; o.pcol = "#1f57c3"; o.pstep = 30; l.outfit(o); add(l, {"bar_keep"}); }
+  { Lib l("gre_stk", "#96603c", 55, 61, 65, 185, 236); l.hair(HS::Short, HAIR_BLACK).facial(Beard::Stubble, Mo::None, HAIR_BLACK);
+    l.face(29, 2, 1.06, -5, 3);
+    auto o = tee("#cf1f2e", "#cf1f2e"); o.collar = 2; o.pattern = 2; o.pcol = "#1e9e4f"; o.pstep = 22; l.outfit(o); add(l, {"gre_stk"}); }
+  { Lib l("gre_out1", "#7a4a30", 56, 62, 66, 186, 234); l.hair(HS::Fringe, HAIR_BLACK);
+    l.face(28, 1, 1.05, -6, 2);
+    auto o = tee("#cf1f2e", "#cf1f2e"); o.collar = 2; o.pattern = 2; o.pcol = "#1e9e4f"; o.pstep = 22; l.outfit(o); add(l, {"gre_out1"}); }
+  { Lib l("gre_out2", "#a56b45", 55, 61, 65, 184, 235); l.hair(HS::Wild, HAIR_DARK);
+    l.face(29, 2, 1.04, -5, 3);
+    auto o = tee("#cf1f2e", "#cf1f2e"); o.collar = 2; o.pattern = 2; o.pcol = "#1e9e4f"; o.pstep = 22; l.outfit(o); add(l, {"gre_out2"}); }
+  { Lib l("gre_keep", "#6e4228", 57, 63, 67, 187, 233); l.hair(HS::Short, HAIR_BLACK);
+    l.face(29, 1, 1.05, -6, 2);
+    auto o = tee("#1e9e4f", "#1e9e4f"); o.collar = 2; o.pattern = 2; o.pcol = "#cf1f2e"; o.pstep = 30; l.outfit(o); add(l, {"gre_keep"}); }
+  { Lib l("bar_coach", "#8d5a3b", 58, 64, 68, 184, 228); l.hair(HS::Short, HAIR_GREY).facial(Beard::Stubble, Mo::Regular, HAIR_GREY);
+    l.face(30, 0, 1.0, -8, 1);
+    auto o = suit("#22345e", "#e8e4d4", "", "#c9a24a", 2, "#1a2030"); l.outfit(o); add(l, {"bar_coach"}); }
+  { Lib l("gre_coach", "#7a4a30", 56, 62, 66, 185, 230); l.hair(HS::Short, HAIR_BLACK).facial(Beard::Goatee, Mo::Regular, HAIR_BLACK);
+    l.face(29, 1, 1.05, -6, 2);
+    auto o = suit("#7a1f28", "#e8dcd0", "", "#d4ac52", 2, "#2a1014"); l.outfit(o); add(l, {"gre_coach"}); }
+  { Lib l("fan_man", "#96603c", 56, 62, 66, 183, 228); l.hair(HS::Short, HAIR_BROWN);
+    l.face(29, 1, 1.05, -5, 3);
+    auto o = tee("#d9d2c0", "#d9d2c0"); o.collar = 2; o.hem = "#3a4152"; l.outfit(o); add(l, {"fan_man"}); }
   return m;
 }
 }  // namespace rk::people
