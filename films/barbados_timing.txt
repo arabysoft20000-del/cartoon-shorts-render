@@ -1,0 +1,29 @@
+# Barbados 1994 - exact shot lengths derived from films/barbados_timestamps.txt (149 words, 0.00-48.62; voice 48.68 s)
+# name           seconds  speed   # film range / words
+defenderKick     1.560    1       # 0.000-1.560   words 1-6
+qualifiedFlash   1.460    1       # 1.560-3.020   words 7-12
+standsFlyover    1.620    1       # 3.020-4.640   words 13-17
+lineup           2.100    1       # 4.640-6.740   words 18-22
+needTwo          1.260    1       # 6.740-8.000   words 23-27
+tacticsBoard     1.760    1       # 8.000-9.760   words 28-32
+scoreTwoNil      1.720    1       # 9.760-11.480  words 33-37
+grenadaStrike    1.540    1       # 11.480-13.020 words 38-42
+flipTwoOne       1.160    1       # 13.020-14.180 words 43-47
+standsShock      2.580    1       # 14.180-16.760 words 48-52
+backPasses       1.480    1       # 16.760-18.240 words 53-57
+minute87         1.960    1       # 18.240-20.200 words 58-62
+slowOwnGoal      1.480    0.7     # 20.200-21.680 words 63-67 (slow motion, as the scene sheet asks)
+flipTwoTwo       1.620    1       # 21.680-23.300 words 68-72
+captainFury      2.120    1       # 23.300-25.420 words 73-77
+freezeQuestion   1.720    1       # 25.420-27.140 words 78-82
+orbitArrows      1.840    1       # 27.140-28.980 words 83-88
+rulesBook        1.620    1       # 28.980-30.600 words 89-93
+goldenBall       1.660    1       # 30.600-32.260 words 94-99
+oneBecomesTwo    2.500    1       # 32.260-34.760 words 100-105
+slyPlan          2.080    1       # 34.760-36.840 words 106-111
+jumpFourTwo      1.880    1       # 36.840-38.720 words 112-117
+grenadaIdea      1.620    1       # 38.720-40.340 words 118-122
+splitRun         1.860    1       # 40.340-42.200 words 123-128
+comicSave        1.960    1       # 42.200-44.160 words 129-134
+bothGoals        1.620    1       # 44.160-45.780 words 135-140
+finaleLoop       2.900    1       # 45.780-48.680 words 141-149 + loop tail back to the opening frame
