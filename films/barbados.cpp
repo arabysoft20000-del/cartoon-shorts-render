@@ -374,13 +374,13 @@ St stadium(const FieldOpt& o) {
   L.expo = 1.08; L.bloom = .28; L.bloomAt = 2.4; L.vig = .22; L.sat = 1.12;
   breathe(*s.w, {.place = "city", .time = "night", .weather = "clear", .strength = .35});
 
-  Mat grass = surf("#27703a", {.pattern = Pat::Grass, .w = .9, .h = .9, .rough = .95});
-  Mat earth = surf("#1a2030", {.pattern = Pat::None, .rough = .95});
-  Mat conc = surf("#4a4f62", {.pattern = Pat::Block, .w = .9, .h = .45, .rough = .85});
-  Mat white = surf("#e8e8dc", {.pattern = Pat::None, .rough = .6});
-  Mat dark = surf("#171c2c", {.pattern = Pat::None, .rough = .7});
-  Mat steel = surf("#2a2f42", {.pattern = Pat::None, .rough = .5, .metal = .35});
-  Mat wood = surf("#4a2c22", {.pattern = Pat::Planks, .w = 1.2, .h = .2, .rough = .6});
+  Mat grass = surf("#27703a", {.pattern = Pat::Grass, .w = .9, .h = .9, .rough = .97, .bump = .055, .bumpScale = 22});
+  Mat earth = surf("#1a2030", {.pattern = Pat::None, .rough = .98, .grime = .08, .bump = .035, .bumpScale = 12});
+  Mat conc = surf("#4a4f62", {.pattern = Pat::Block, .w = .9, .h = .45, .rough = .9, .grime = .06, .bump = .025, .bumpScale = 16});
+  Mat white = surf("#e8e8dc", {.pattern = Pat::None, .rough = .82, .bump = .008, .bumpScale = 18});
+  Mat dark = surf("#171c2c", {.pattern = Pat::None, .rough = .68, .metal = .12, .env = .08});
+  Mat steel = surf("#2a2f42", {.pattern = Pat::None, .rough = .34, .metal = .78, .bump = .008, .bumpScale = 30, .env = .12});
+  Mat wood = surf("#4a2c22", {.pattern = Pat::Planks, .w = 1.2, .h = .2, .rough = .72, .grime = .04, .bump = .045, .bumpScale = 20});
 
   N set = group();
   set->add(box({140, .2, 120}, {0, -.34, 0}, earth));
@@ -463,7 +463,7 @@ St stadium(const FieldOpt& o) {
   set->add(box({4.4, 3.4, .55}, {13, 7.5, -18.7}, dark, {.r = .04}));
   // distant buildings
   Mat bld = surf("#141a2e", {.pattern = Pat::None, .rough = .9});
-  Mat winM = surf("#ffca7a", {.pattern = Pat::None, .rough = .4, .emit = .5, .emitCol = "#ffbe68", .key = "farwin"});
+  Mat winM = surf("#ffca7a", {.pattern = Pat::None, .rough = .28, .metal = .06, .emit = .45, .emitCol = "#ffbe68", .env = .12, .key = "farwin"});
   const double bx[] = {-40, -34, 36, 42, 0}, bz[] = {-26, 24, -28, 22, 34}, bh[] = {14, 18, 16, 12, 20};
   for (int i = 0; i < 5; i++) {
     set->add(box({7, bh[i], 6}, {bx[i], bh[i] / 2, bz[i]}, bld));
@@ -612,7 +612,7 @@ std::shared_ptr<Actor> addP(World& w, const char* name, vec3 at, double base = 0
 }
 
 N ballNode() {
-  static Mat m = surf("#ffffff", {.pattern = Pat::None, .rough = .55, .map = ballTex(), .key = "ballmat"});
+  static Mat m = surf("#ffffff", {.pattern = Pat::None, .rough = .38, .map = ballTex(), .env = .1, .key = "ballmat"});
   N b = mesh(sphereGeo(.11, 16, 12), m);
   return b;
 }
@@ -1114,7 +1114,7 @@ std::shared_ptr<World> rulesBookShot() {
   St st = stadium({.hs = "2", .as = "2"});
   World& w = *st.w;
   Mat wood = surf("#4a2c22", {.pattern = Pat::Planks, .w = 1.2, .h = .2, .rough = .6});
-  Mat leather = surf("#5a2c22", {.pattern = Pat::Leather, .w = .5, .h = .5, .rough = .6});
+  Mat leather = surf("#5a2c22", {.pattern = Pat::Leather, .w = .5, .h = .5, .rough = .78, .bump = .035, .bumpScale = 18});
   N set = group();
   set->add(box({1.7, 1.05, 1.3}, {0, .52, 0}, wood, {.r = .03}));
   set->add(box({1.9, .16, 1.35}, {0, 1.1, 0}, leather, {.r = .04}));
@@ -1149,7 +1149,7 @@ std::shared_ptr<World> goldenBallShot() {
   w.add(face);
   N gold = orbNode({0, 4.6, -0.38}, "#ffd36a", 0.2);
   w.add(gold);
-  Mat whiteM = surf("#f2efe6", {.pattern = Pat::None, .rough = .5, .map = ballTex(), .key = "whiteball"});
+  Mat whiteM = surf("#f2efe6", {.pattern = Pat::None, .rough = .38, .map = ballTex(), .env = .1, .key = "whiteball"});
   std::vector<N> balls;
   for (double dx : {-1.45, 1.45}) {
     N b2 = mesh(sphereGeo(.14, 14, 10), whiteM, {dx, 1.05, -0.38});
