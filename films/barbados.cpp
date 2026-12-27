@@ -293,7 +293,7 @@ Tex boardTexB() {
     c.strokeRect(560, 170, 160, 170);
     text(c, "EXTRA", 640, 230, 44, "#d9ffe6", "ArchivoBlack-Regular");
     text(c, "TIME", 640, 288, 44, "#d9ffe6", "ArchivoBlack-Regular");
-    text(c, "FIRST GOAL COUNTS DOUBLE", 384, 448, 40, "#ffd95e", "BarlowCondensed-ExtraBold");
+    text(c, "FIRST GOAL COUNTS DOUBLE", 384, 448, 34, "#ffd95e", "BarlowCondensed-ExtraBold");
   });
 }
 
@@ -306,7 +306,7 @@ Tex bookPageTex() {
     c.strokeStyle("#9a7a4a");
     c.lineWidth(6);
     c.strokeRect(20, 20, 728, 472);
-    text(c, "EXTRA TIME RULE", 384, 84, 62, "#3a241c", "ArchivoBlack-Regular");
+    text(c, "EXTRA TIME RULE", 384, 84, 48, "#3a241c", "ArchivoBlack-Regular");
     c.strokeStyle("#7b5a3a");
     c.lineWidth(3);
     for (int i = 0; i < 5; i++) {
@@ -315,7 +315,7 @@ Tex bookPageTex() {
     c.fillStyle("rgba(247,201,72,.4)");
     c.fillRect(70, 268, 628, 52);
     c.shadow(Rgba("#f7c948"), 16);
-    text(c, "FIRST GOAL COUNTS DOUBLE", 384, 294, 40, "#5a3a12", "BarlowCondensed-ExtraBold");
+    text(c, "FIRST GOAL COUNTS DOUBLE", 384, 294, 32, "#5a3a12", "BarlowCondensed-ExtraBold");
     c.shadow(Rgba(0, 0, 0, 0), 0);
   });
 }
@@ -371,7 +371,7 @@ St stadium(const FieldOpt& o) {
   St s;
   s.w = std::make_shared<World>("night");
   Look& L = s.w->look;
-  L.expo = 1.06; L.bloom = .42; L.bloomAt = 1.7; L.vig = .17; L.sat = 1.06;
+  L.expo = 1.34; L.bloom = .42; L.bloomAt = 1.7; L.vig = .15; L.sat = 1.06;
   breathe(*s.w, {.place = "city", .time = "night", .weather = "clear"});
 
   Mat grass = surf("#27703a", {.pattern = Pat::Grass, .w = .9, .h = .9, .rough = .95});
@@ -547,37 +547,37 @@ St stadium(const FieldOpt& o) {
   }
   // scoreboard faces
   Mat faceA = surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .6, .map = scoreboardTex(o.hs, o.as, false), .key = "boardA" + o.hs + o.as});
-  s.boardA = mesh(planeGeo(12.6, 4.3), faceA, {0, 9.7, -18.44});
+  s.boardA = mesh(planeGeo(9.2, 3.15), faceA, {0, 9.7, -18.44});
   s.boardA->cast = false;
   s.w->add(s.boardA);
   if (!o.hs2.empty()) {
     Mat faceB = surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .6, .map = scoreboardTex(o.hs2, o.as2, false), .key = "boardB" + o.hs2 + o.as2});
-    s.boardB = mesh(planeGeo(12.6, 4.3), faceB, {0, 9.7, -18.42});
+    s.boardB = mesh(planeGeo(9.2, 3.15), faceB, {0, 9.7, -18.42});
     s.boardB->cast = false;
     s.boardB->visible = false;
     s.w->add(s.boardB);
   }
   if (o.qual) {
     Mat qm = surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .7, .map = qualTex(), .key = "qualband"});
-    s.qualPlane = mesh(planeGeo(12.6, 1.15), qm, {0, 6.9, -18.4});
+    s.qualPlane = mesh(planeGeo(9.2, 0.85), qm, {0, 7.5, -18.4});
     s.qualPlane->cast = false;
     s.w->add(s.qualPlane);
   }
   if (o.win) {
     Mat wm = surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .8, .map = winTex(), .blend = Blend::Alpha, .depthWrite = false, .offset = -1, .key = "winmark"});
-    s.winPlane = mesh(planeGeo(2.5, 2.5), wm, {5.4, 13.1, -18.35});
+    s.winPlane = mesh(planeGeo(1.8, 1.8), wm, {3.6, 12.35, -18.35});
     s.winPlane->cast = false;
     s.w->add(s.winPlane);
   }
   // clock faces + hand
   if (!o.clock.empty()) {
     Mat cf = surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .6, .map = clockTex(o.clock, o.clockSmall), .key = "clockA" + o.clock});
-    s.clockA = mesh(planeGeo(3.8, 2.8), cf, {13, 7.5, -18.38});
+    s.clockA = mesh(planeGeo(2.9, 2.15), cf, {13, 7.5, -18.38});
     s.clockA->cast = false;
     s.w->add(s.clockA);
     if (!o.clock2.empty()) {
       Mat cf2 = surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .6, .map = clockTex(o.clock2, o.clockSmall), .key = "clockB" + o.clock2});
-      s.clockB = mesh(planeGeo(3.8, 2.8), cf2, {13, 7.5, -18.36});
+      s.clockB = mesh(planeGeo(2.9, 2.15), cf2, {13, 7.5, -18.36});
       s.clockB->cast = false;
       s.clockB->visible = false;
       s.w->add(s.clockB);
@@ -591,11 +591,11 @@ St stadium(const FieldOpt& o) {
   }
   // lamps: four floodlight pools + one fill + one event slot
   s.w->lamps = {
-    {{-19.3, 13.2, -13.6}, hex("#e8efff"), 2.6, 42},
-    {{19.3, 13.2, -13.6}, hex("#e8efff"), 2.6, 42},
-    {{-19.3, 13.2, 13.6}, hex("#e8efff"), 2.6, 42},
-    {{19.3, 13.2, 13.6}, hex("#e8efff"), 2.6, 42},
-    {{0, 9.5, 0}, hex("#dfe8ff"), 0.8, 36},
+    {{-19.3, 13.2, -13.6}, hex("#e8efff"), 3.1, 46},
+    {{19.3, 13.2, -13.6}, hex("#e8efff"), 3.1, 46},
+    {{-19.3, 13.2, 13.6}, hex("#e8efff"), 3.1, 46},
+    {{19.3, 13.2, 13.6}, hex("#e8efff"), 3.1, 46},
+    {{0, 9.5, 0}, hex("#dfe8ff"), 1.15, 38},
     {{0, 3.4, 4.5}, hex("#ff3a2a"), 0.0, 18},
   };
   s.evIdx = 5;
@@ -717,7 +717,7 @@ std::shared_ptr<World> qualifiedFlashShot() {
   auto p1 = addP(w, "bar_out1", {-1.5, 0, 1.5}, 0.25, 0.4);
   auto p2 = addP(w, "bar_out2", {0.2, 0, 2.2}, 0.15, 0.4);
   auto cap = addP(w, "bar_cap", {1.8, 0, 1.2}, 0.3, 0.4);
-  auto def = addP(w, "bar_def", {3.2, 0, 2.0}, 0.35, 0.4);
+  auto def = addP(w, "bar_def", {2.6, 0, 2.0}, 0.35, 0.4);
   p1->key({.t = 0, .dur = 0, .face = "nervous", .pose = "pockets"}).key({.t = 0.7, .dur = 0.3, .tilt = 3}).blink({0.5, 1.1});
   p2->key({.t = 0, .dur = 0, .face = "tired", .pose = "relaxed"}).key({.t = 0.9, .dur = 0.25, .yaw = 0.3}).blink({0.6});
   cap->key({.t = 0, .dur = 0, .face = "stern", .pose = "hipsHands"}).key({.t = 0.8, .dur = 0.2, .gaze = vec2{0.4, -0.4}}).blink({0.45});
@@ -726,8 +726,8 @@ std::shared_ptr<World> qualifiedFlashShot() {
   crowdBob(w, st, 0.8);
   p1->live(w); p2->live(w); cap->live(w); def->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {6.5, 1.55, 9.5}, .look = vec3{0.5, 1.5, 0.5}, .fov = 70},
-      {.t = 1.05, .p = {10.5, 1.35, 12.5}, .look = vec3{3, 1.4, 3}, .fov = 66, .move = 0.3, .ease = "snap"}});
+      {.t = 0, .p = {6, 1.5, 7.5}, .look = vec3{0.5, 1.4, 1.0}, .fov = 64},
+      {.t = 1.05, .p = {4.5, 1.35, 6.2}, .look = vec3{0.9, 1.3, 1.7}, .fov = 60, .move = 0.3, .ease = "snap"}});
   return st.w;
 }
 
@@ -738,15 +738,15 @@ std::shared_ptr<World> standsFlyoverShot() {
   ad->rot = euler(0, -1.0, 0.08);
   ad->cast = false;
   w.add(ad);
-  auto p1 = addP(w, "bar_out1", {-4, 0, -3}, 1.2, 0.5);
-  auto p2 = addP(w, "bar_out2", {-2, 0, -4.2}, 1.0, 0.5);
+  auto p1 = addP(w, "bar_out1", {-5, 0, 0}, 1.2, 0.5);
+  auto p2 = addP(w, "bar_out2", {-3.4, 0, -1.2}, 1.0, 0.5);
   p1->key({.t = 0, .dur = 0, .face = "content", .pose = "relaxed"});
   p2->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"}).blink({0.8});
   crowdBob(w, st, 1.1, 0.9, 0.12);
   p1->live(w); p2->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {-24.5, 10.5, 8.5}, .look = vec3{-8, 2.5, 0}, .fov = 72},
-      {.t = 1.5, .p = {-9, 4.8, 10.5}, .look = vec3{0, 1.6, -2}, .fov = 68, .move = 1.4, .ease = "soft", .creep = 0.05}});
+      {.t = 0, .p = {-18, 7, 8}, .look = vec3{-7, 2, 0}, .fov = 64},
+      {.t = 1.5, .p = {-6, 2.8, 5}, .look = vec3{-4, 1.4, -1}, .fov = 62, .move = 1.4, .ease = "soft", .creep = 0.05}});
   return st.w;
 }
 
@@ -755,11 +755,11 @@ std::shared_ptr<World> lineupShot() {
   World& w = *st.w;
   struct Row { const char* nm; double x; const char* face; const char* pose; };
   const Row row[] = {
-      {"bar_cap", -3, "stern", "hipsHands"},
-      {"bar_def", -1.5, "stern", "relaxed"},
+      {"bar_cap", -3.8, "stern", "hipsHands"},
+      {"bar_def", -1.9, "stern", "relaxed"},
       {"bar_out1", 0, "content", "handOnHip"},
-      {"bar_out2", 1.5, "stern", "pockets"},
-      {"bar_keep", 3, "notice", "relaxed"},
+      {"bar_out2", 1.9, "stern", "pockets"},
+      {"bar_keep", 3.8, "notice", "relaxed"},
   };
   for (const Row& r : row) {
     auto a = addP(w, r.nm, {r.x, 0, 2}, 0.15 + r.x * 0.02, 0.3);
@@ -770,9 +770,9 @@ std::shared_ptr<World> lineupShot() {
   }
   crowdBob(w, st, 0.7);
   w.camera = [=](double t, Camera& c) {
-    double x = -6.5 + 3.3 * t;
+    double x = -7.5 + 3.6 * t;
     c.pos = {x, 1.42, 7.6};
-    c.lookAt({x + 2.3, 1.15, 2.0});
+    c.lookAt({x + 2.8, 1.15, 2.0});
     c.fov = 64;
   };
   return st.w;
@@ -788,9 +788,9 @@ std::shared_ptr<World> needTwoShot() {
   two->cast = false;
   two->visible = false;
   w.add(two);
-  auto g1 = addP(w, "gre_stk", {3.2, 0, 3.2}, -0.3, 0.4);
-  auto g2 = addP(w, "gre_out1", {4.4, 0, 3.6}, -0.4, 0.4);
-  auto g3 = addP(w, "gre_out2", {2.2, 0, 3.8}, -0.25, 0.4);
+  auto g1 = addP(w, "gre_stk", {3.0, 0, 3.2}, -0.3, 0.4);
+  auto g2 = addP(w, "gre_out1", {4.9, 0, 3.8}, -0.4, 0.4);
+  auto g3 = addP(w, "gre_out2", {1.2, 0, 4.2}, -0.25, 0.4);
   g1->key({.t = 0, .dur = 0, .face = "smug", .pose = "pockets"}).blink({0.5});
   g2->key({.t = 0, .dur = 0, .face = "grin", .pose = "relaxed"});
   g3->key({.t = 0, .dur = 0, .face = "smug", .pose = "handOnHip"}).blink({0.8});
@@ -802,8 +802,8 @@ std::shared_ptr<World> needTwoShot() {
   crowdBob(w, st, 0.6);
   coach->live(w); g1->live(w); g2->live(w); g3->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {-1.9, 1.45, 6.6}, .look = vec3{-3.5, 1.45, 3.6}, .fov = 58},
-      {.t = 0.82, .p = {2.0, 1.45, 6.5}, .look = vec3{3.3, 1.4, 3.3}, .fov = 58, .move = 0.26, .ease = "snap", .via = vec3{0.5, 1.5, 5.6}}});
+      {.t = 0, .p = {-1.5, 1.45, 8.2}, .look = vec3{-3.5, 1.45, 3.6}, .fov = 62},
+      {.t = 0.82, .p = {3.1, 1.55, 8.4}, .look = vec3{3.0, 1.35, 3.3}, .fov = 62, .move = 0.26, .ease = "snap", .via = vec3{1.2, 1.6, 7.2}}});
   return st.w;
 }
 
@@ -822,18 +822,18 @@ std::shared_ptr<World> tacticsBoardShot() {
   crowdBob(w, st, 0.6);
   coach->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {0.3, 1.95, 2.5}, .look = vec3{0, 1.95, -1.2}, .fov = 58},
-      {.t = 1.15, .p = {5.5, 2.3, 8.5}, .look = vec3{0, 1.3, -0.5}, .fov = 68, .move = 0.5, .ease = "soft", .creep = 0.04}});
+      {.t = 0, .p = {0.3, 2.1, 3.2}, .look = vec3{0, 1.95, -1.2}, .fov = 62},
+      {.t = 1.15, .p = {4.5, 2.3, 7.5}, .look = vec3{0, 1.4, -0.5}, .fov = 68, .move = 0.5, .ease = "soft", .creep = 0.04}});
   return st.w;
 }
 
 std::shared_ptr<World> scoreTwoNilShot() {
   St st = stadium({.hs = "2", .as = "0"});
   World& w = *st.w;
-  auto p1 = addP(w, "bar_out1", {-2.5, 0, -1}, 0.3, 0.45);
-  auto p2 = addP(w, "bar_out2", {-1, 0, 0.2}, 0.2, 0.45);
-  auto cap = addP(w, "bar_cap", {0.5, 0, -0.6}, 0.25, 0.45);
-  auto def = addP(w, "bar_def", {1.8, 0, 0.6}, 0.35, 0.45);
+  auto p1 = addP(w, "bar_out1", {-4.2, 0, -1.2}, 0.3, 0.45);
+  auto p2 = addP(w, "bar_out2", {-1.8, 0, 0.6}, 0.2, 0.45);
+  auto cap = addP(w, "bar_cap", {0.6, 0, -1.2}, 0.25, 0.45);
+  auto def = addP(w, "bar_def", {3.0, 0, 0.8}, 0.35, 0.45);
   p1->key({.t = 0, .dur = 0, .face = "happy", .pose = "relaxed"}).key({.t = 0.95, .dur = 0.12, .pose = "star", .pop = 0.8}).blink({0.5});
   p2->key({.t = 0, .dur = 0, .face = "laugh", .pose = "relaxed"}).key({.t = 1.1, .dur = 0.12, .pose = "wave", .pop = 0.6});
   cap->key({.t = 0, .dur = 0, .face = "happy", .pose = "relaxed"}).key({.t = 0.9, .dur = 0.12, .pose = "armsUp", .pop = 0.9});
@@ -842,8 +842,8 @@ std::shared_ptr<World> scoreTwoNilShot() {
   crowdBob(w, st, 1.2, 0.95, 0.15);
   p1->live(w); p2->live(w); cap->live(w); def->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {0.4, 3.6, -9.5}, .look = vec3{0, 9.4, -18.5}, .fov = 58},
-      {.t = 0.85, .p = {2.8, 0.5, 6.8}, .look = vec3{-1.5, 1.4, -1.5}, .fov = 68, .move = 0.55, .ease = "soft", .creep = 0.05}});
+      {.t = 0, .p = {0.2, 4.5, -7}, .look = vec3{0, 8.6, -18.5}, .fov = 70},
+      {.t = 0.85, .p = {1.0, 1.2, 7.5}, .look = vec3{-0.5, 1.3, -0.5}, .fov = 68, .move = 0.55, .ease = "soft", .creep = 0.05}});
   return st.w;
 }
 
@@ -884,16 +884,16 @@ std::shared_ptr<World> grenadaStrikeShot() {
   crowdBob(w, st, 0.9);
   stk->live(w); keep->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {-2.5, 1.25, 9.8}, .look = vec3{-11, 1.1, 3.5}, .fov = 62},
-      {.t = 0.95, .p = {-12.5, 1.0, 5.8}, .look = vec3{-20.4, 0.9, -1.4}, .fov = 58, .move = 0.4, .ease = "soft", .creep = 0.04}});
+      {.t = 0, .p = {-4.0, 1.2, 7.8}, .look = vec3{-9, 1.1, 3.8}, .fov = 62},
+      {.t = 0.95, .p = {-10.5, 1.1, 6.0}, .look = vec3{-19, 0.95, -0.8}, .fov = 62, .move = 0.4, .ease = "soft", .creep = 0.04}});
   return st.w;
 }
 
 std::shared_ptr<World> flipTwoOneShot() {
   St st = stadium({.hs = "2", .as = "0", .hs2 = "2", .as2 = "1", .clock = "83"});
   World& w = *st.w;
-  auto g1 = addP(w, "gre_out1", {6, 0, -4}, -0.4, 0.45);
-  auto g2 = addP(w, "gre_out2", {7.2, 0, -3.2}, -0.5, 0.45);
+  auto g1 = addP(w, "gre_out1", {5.0, 0, -4.2}, -0.4, 0.45);
+  auto g2 = addP(w, "gre_out2", {7.2, 0, -2.8}, -0.5, 0.45);
   g1->key({.t = 0, .dur = 0, .face = "happy", .pose = "relaxed"}).key({.t = 0.5, .dur = 0.12, .pose = "star", .pop = 0.7});
   g2->key({.t = 0, .dur = 0, .face = "laugh", .pose = "relaxed"}).key({.t = 0.6, .dur = 0.12, .pose = "wave"});
   flipBoards(w, st, 0.42, 0.55);
@@ -901,17 +901,17 @@ std::shared_ptr<World> flipTwoOneShot() {
   crowdBob(w, st, 1.3, 0.45, 0.18);
   g1->live(w); g2->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {0.4, 3.6, -9.5}, .look = vec3{0, 9.4, -18.5}, .fov = 58},
-      {.t = 0.72, .p = {9.0, 3.0, -10.5}, .look = vec3{13, 7.3, -18.5}, .roll = 0.05, .fov = 56, .move = 0.26, .ease = "snap"}});
+      {.t = 0, .p = {0.2, 4.5, -7}, .look = vec3{0, 8.6, -18.5}, .fov = 70},
+      {.t = 0.72, .p = {7.5, 3.2, -9}, .look = vec3{12, 6.8, -18.5}, .roll = 0.05, .fov = 66, .move = 0.26, .ease = "snap"}});
   return st.w;
 }
 
 std::shared_ptr<World> standsShockShot() {
   St st = stadium({.hs = "2", .as = "1"});
   World& w = *st.w;
-  auto f1 = addP(w, "fan_man", {-3, 1.1, -16.2}, 0.1, 0.4);
-  auto f2 = addP(w, "bar_out2", {-1.8, 1.1, -16.3}, 0.15, 0.4);
-  auto f3 = addP(w, "gre_out1", {1.5, 1.1, -16.2}, 0.05, 0.4);
+  auto f1 = addP(w, "fan_man", {-3.8, 1.1, -16.2}, 0.1, 0.4);
+  auto f2 = addP(w, "bar_out2", {-1.4, 1.1, -16.4}, 0.15, 0.4);
+  auto f3 = addP(w, "gre_out1", {1.8, 1.1, -16.2}, 0.05, 0.4);
   f1->key({.t = 0, .dur = 0, .face = "terror", .pose = "star", .shake = 1}).key({.t = 0.2, .dur = 0.1, .pop = 0.5});
   f2->key({.t = 0, .dur = 0, .face = "shock", .pose = "star", .shake = 1, .sweat = 1}).key({.t = 0.3, .dur = 0.1, .pop = 0.4});
   f3->key({.t = 0, .dur = 0, .face = "shock", .pose = "star"}).key({.t = 0.4, .dur = 0.1, .pop = 0.4}).blink({0.9});
@@ -930,20 +930,20 @@ std::shared_ptr<World> standsShockShot() {
 std::shared_ptr<World> backPassesShot() {
   St st = stadium({.hs = "2", .as = "1", .clock = "87"});
   World& w = *st.w;
-  auto def = addP(w, "bar_def", {-17.2, 0, 1.6}, 1.9, 0.4);
-  auto out1 = addP(w, "bar_out1", {-15.8, 0, -1.4}, 2.4, 0.4);
-  auto keep = addP(w, "bar_keep", {-19.2, 0, 0.2}, 1.4, 0.4);
+  auto def = addP(w, "bar_def", {-17.2, 0, 2.4}, 1.9, 0.4);
+  auto out1 = addP(w, "bar_out1", {-15.2, 0, -1.8}, 2.4, 0.4);
+  auto keep = addP(w, "bar_keep", {-19.5, 0, -0.6}, 1.4, 0.4);
   def->key({.t = 0, .dur = 0, .face = "deadpan", .pose = "relaxed"}).key({.t = 0.55, .dur = 0.2, .yaw = 0.3}).blink({0.4, 1.1});
   out1->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"}).key({.t = 0.6, .dur = 0.2, .yaw = -0.3}).blink({0.7});
   keep->key({.t = 0, .dur = 0, .face = "deadpan", .pose = "relaxed"}).blink({0.5});
   N ball = ballNode();
-  ball->pos = {-17.2, 0.11, 1.6};
+  ball->pos = {-17.2, 0.11, 2.4};
   w.add(ball);
   struct Seg { vec3 a, b; double t0, t1, arc; };
   const Seg segs[] = {
-      {{-17.2, 0.11, 1.6}, {-15.8, 0.11, -1.4}, 0.12, 0.52, 0.5},
-      {{-15.8, 0.11, -1.4}, {-19.2, 0.11, 0.2}, 0.62, 1.0, 0.45},
-      {{-19.2, 0.11, 0.2}, {-17.2, 0.11, 1.6}, 1.1, 1.44, 0.5},
+      {{-17.2, 0.11, 2.4}, {-15.2, 0.11, -1.8}, 0.12, 0.52, 0.5},
+      {{-15.2, 0.11, -1.8}, {-19.5, 0.11, -0.6}, 0.62, 1.0, 0.45},
+      {{-19.5, 0.11, -0.6}, {-17.2, 0.11, 2.4}, 1.1, 1.44, 0.5},
   };
   w.tick([=](double t, World& q) {
     if (t <= segs[0].t0) { ball->pos = segs[0].a; return; }
@@ -979,9 +979,9 @@ std::shared_ptr<World> minute87Shot() {
   crowdBob(w, st, 0.6);
   def->live(w); keep->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {-9, 1.4, 6.5}, .look = vec3{-15, 3.5, -6}, .fov = 66},
-      {.t = 0.5, .p = {11.2, 6.9, -13.8}, .look = vec3{13, 7.4, -18.5}, .fov = 48, .move = 0.45, .ease = "soft"},
-      {.t = 1.25, .p = {-14.2, 0.55, 3.8}, .look = vec3{-18.6, 0.9, 0.6}, .fov = 62, .move = 0.45, .ease = "soft", .creep = 0.05}});
+      {.t = 0, .p = {-11, 2.2, 7.5}, .look = vec3{-14, 2.5, -4}, .fov = 66},
+      {.t = 0.5, .p = {6.5, 4.2, -8}, .look = vec3{8, 6.8, -18.5}, .fov = 68, .move = 0.45, .ease = "soft"},
+      {.t = 1.25, .p = {-13.5, 1.2, 5.5}, .look = vec3{-18.2, 1.1, 0.8}, .fov = 62, .move = 0.45, .ease = "soft", .creep = 0.05}});
   return st.w;
 }
 
@@ -1010,8 +1010,8 @@ std::shared_ptr<World> slowOwnGoalShot() {
 std::shared_ptr<World> flipTwoTwoShot() {
   St st = stadium({.hs = "2", .as = "1", .hs2 = "2", .as2 = "2"});
   World& w = *st.w;
-  auto p1 = addP(w, "bar_out1", {-16.5, 0, 3.5}, 1.6, 0.4);
-  auto p2 = addP(w, "bar_out2", {-15.5, 0, 4.5}, 1.4, 0.4);
+  auto p1 = addP(w, "bar_out1", {-17, 0, 4.2}, 1.6, 0.4);
+  auto p2 = addP(w, "bar_out2", {-14.8, 0, 5.2}, 1.4, 0.4);
   N ball = ballNode();
   ball->pos = {-21.3, 0.3, 1.7};
   w.add(ball);
@@ -1022,20 +1022,20 @@ std::shared_ptr<World> flipTwoTwoShot() {
   crowdBob(w, st, 1.0, -1, 0, 0.38);
   p1->live(w); p2->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {-16.8, 1.15, 5.0}, .look = vec3{-20.9, 1.1, 1.0}, .fov = 60},
-      {.t = 0.95, .p = {-9.5, 2.4, 9.5}, .look = vec3{-7, 5.0, -9}, .fov = 70, .move = 0.5, .ease = "soft", .creep = 0.04}});
+      {.t = 0, .p = {-13.5, 1.5, 7.5}, .look = vec3{-16.5, 1.3, 3.5}, .fov = 64},
+      {.t = 0.95, .p = {-1, 3.0, 6.5}, .look = vec3{0, 7.0, -18.5}, .fov = 60, .move = 0.5, .ease = "soft", .creep = 0.04}});
   return st.w;
 }
 
 std::shared_ptr<World> captainFuryShot() {
   St st = stadium({.hs = "2", .as = "2"});
   World& w = *st.w;
-  auto fan = addP(w, "fan_man", {-2.6, 0, 6.8}, 0.2, 0.4);
-  auto cap = addP(w, "bar_cap", {1.6, 0, 1.0}, 0.25, 0.4);
-  auto p1 = addP(w, "bar_out1", {-0.5, 0, -1.5}, 0.2, 0.4);
-  auto def = addP(w, "bar_def", {3.0, 0, -1.0}, 0.3, 0.4);
+  auto fan = addP(w, "fan_man", {-3.2, 0, 7.2}, 0.2, 0.4);
+  auto cap = addP(w, "bar_cap", {1.8, 0, 1.2}, 0.25, 0.4);
+  auto p1 = addP(w, "bar_out1", {-0.8, 0, -2.2}, 0.2, 0.4);
+  auto def = addP(w, "bar_def", {3.6, 0, -1.4}, 0.3, 0.4);
   Mat cupM = surf("#e08a3a", {.pattern = Pat::None, .rough = .5});
-  N cup = mesh(cylinderGeo(.045, .038, .11, 10), cupM, {-2.45, 0.95, 6.72});
+  N cup = mesh(cylinderGeo(.045, .038, .11, 10), cupM, {-3.05, 0.95, 7.12});
   w.add(cup);
   fan->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"}).key({.t = 0.25, .dur = 0.1, .face = "shock"});
   cap->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"})
@@ -1051,8 +1051,8 @@ std::shared_ptr<World> captainFuryShot() {
   crowdBob(w, st, 1.2, 0.75, 0.12);
   fan->live(w); cap->live(w); p1->live(w); def->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {-1.5, 1.25, 8.9}, .look = vec3{-2.6, 1.15, 6.8}, .fov = 55},
-      {.t = 0.72, .p = {2.9, 1.45, 4.3}, .look = vec3{1.6, 1.42, 1.0}, .fov = 58, .move = 0.1, .ease = "snap", .creep = 0.06}});
+      {.t = 0, .p = {-1.5, 1.4, 9.5}, .look = vec3{-2.6, 1.15, 6.8}, .fov = 60},
+      {.t = 0.72, .p = {2.9, 1.55, 5.2}, .look = vec3{1.6, 1.42, 1.0}, .fov = 62, .move = 0.1, .ease = "snap", .creep = 0.06}});
   return st.w;
 }
 
@@ -1068,8 +1068,8 @@ std::shared_ptr<World> freezeQuestionShot() {
   w.add(q);
   w.tick([=](double t, World& q2) {
     double k = smoothstep(0.2, 0.45, t);
-    q2.look.expo = lerp(1.06, 0.74, k);
-    q2.look.sat = lerp(1.06, 0.82, k);
+    q2.look.expo = lerp(1.34, 1.02, k);
+    q2.look.sat = lerp(1.06, 0.88, k);
     q->visible = t > 0.42;
     double sc = track({{0.42, 0.0}, {0.6, 1.2}, {0.8, 1.0}}, t);
     q->scl = {sc, sc, 1};
@@ -1077,7 +1077,7 @@ std::shared_ptr<World> freezeQuestionShot() {
   });
   crowdBob(w, st, 0.3);
   cap->live(w);
-  w.camera = cameraPath({{.t = 0, .p = {2.7, 1.42, 4.1}, .look = vec3{1.6, 1.55, 1.0}, .fov = 60, .creep = 0.05}});
+  w.camera = cameraPath({{.t = 0, .p = {2.7, 1.5, 4.8}, .look = vec3{1.6, 1.55, 1.0}, .fov = 62, .creep = 0.05}});
   return st.w;
 }
 
@@ -1131,8 +1131,8 @@ std::shared_ptr<World> rulesBookShot() {
   w.lamps.push_back({{0, 2.3, 0.7}, hex("#ffe9b0"), 1.3, 6});
   crowdBob(w, st, 0.5);
   w.camera = cameraPath({
-      {.t = 0, .p = {3.8, 3.6, 5.8}, .look = vec3{0, 1.4, 0}, .fov = 66},
-      {.t = 0.8, .p = {0.4, 2.0, 1.9}, .look = vec3{0, 1.25, 0.05}, .fov = 55, .move = 0.55, .ease = "soft", .creep = 0.05}});
+      {.t = 0, .p = {1.6, 2.8, 4.6}, .look = vec3{-0.2, 1.25, 0}, .fov = 64},
+      {.t = 0.8, .p = {0.1, 2.6, 5.2}, .look = vec3{0, 1.05, 0.05}, .fov = 60, .move = 0.55, .ease = "soft", .creep = 0.05}});
   return st.w;
 }
 
@@ -1144,15 +1144,15 @@ std::shared_ptr<World> goldenBallShot() {
   set->add(box({.9, .12, .7}, {0, .06, -0.6}, wood, {.r = .03}));
   set->add(box({.16, 1.1, .16}, {0, .6, -0.6}, wood));
   w.add(bake(set));
-  N face = mesh(planeGeo(2.2, 1.6), surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .6, .map = clockTex("ET", "EXTRA TIME"), .key = "etclock"}), {0, 1.75, -0.6});
+  N face = mesh(planeGeo(2.2, 1.6), surf("#ffffff", {.pattern = Pat::None, .rough = .5, .emit = .6, .map = clockTex("ET", "EXTRA TIME"), .key = "etclock"}), {0, 1.65, -0.6});
   face->cast = false;
   w.add(face);
   N gold = orbNode({0, 4.6, -0.38}, "#ffd36a", 0.2);
   w.add(gold);
   Mat whiteM = surf("#f2efe6", {.pattern = Pat::None, .rough = .5, .map = ballTex(), .key = "whiteball"});
   std::vector<N> balls;
-  for (double dx : {-0.24, 0.24}) {
-    N b2 = mesh(sphereGeo(.12, 14, 10), whiteM, {dx, 1.8, -0.38});
+  for (double dx : {-1.45, 1.45}) {
+    N b2 = mesh(sphereGeo(.14, 14, 10), whiteM, {dx, 1.05, -0.38});
     b2->visible = false;
     w.add(b2);
     balls.push_back(b2);
@@ -1160,48 +1160,66 @@ std::shared_ptr<World> goldenBallShot() {
   auto star = std::make_shared<Star>(7, true, "#fff2c8");
   w.add(star->node);
   w.tick([=](double t, World& q) {
-    gold->pos.y = 4.6 - 2.8 * smoothstep(0.15, 1.0, t);
+    double dy = smoothstep(0.15, 1.0, t);
+    gold->pos = {0, 4.6 - 2.8 * dy, -0.38 + 0.9 * dy};
     q.flash = std::max(q.flash, 0.85 * flashAt(t, 1.05));
     bool split = t >= 1.08;
     gold->visible = !split;
     double sc = track({{1.08, 0.0}, {1.25, 1.2}, {1.4, 1.0}}, t);
     for (N b2 : balls) { b2->visible = split; b2->scl = {sc, sc, 1}; }
   });
-  w.lateTick([=](double t, World& q) { star->show(flashAt(t, 1.05), {0, 1.8, -0.38}, 0.6, q); });
+  w.lateTick([=](double t, World& q) { star->show(flashAt(t, 1.05), {0, 1.8, 0.52}, 0.6, q); });
   crowdBob(w, st, 0.5);
-  w.camera = cameraPath({{.t = 0, .p = {0.7, 2.1, 4.0}, .look = vec3{0, 2.0, -0.6}, .fov = 62, .creep = 0.06}});
+  w.camera = cameraPath({{.t = 0, .p = {0.7, 2.3, 4.8}, .look = vec3{0, 1.9, -0.6}, .fov = 64, .creep = 0.06}});
   return st.w;
 }
 
 std::shared_ptr<World> oneBecomesTwoShot() {
   St st = stadium({.hs = "2", .as = "2"});
   World& w = *st.w;
-  N one = mesh(planeGeo(.8, 1.0), surf("#ffffff", {.pattern = Pat::None, .rough = .7, .emit = .3, .map = numberTex("1", "#f0f0e8"), .blend = Blend::Alpha, .depthWrite = false, .offset = -1, .key = "num1"}), {-21.35, 1.25, 0.4});
-  one->rot = euler(0, PI / 2, 0);
-  one->cast = false;
-  N splash = mesh(planeGeo(1.5, 1.5), surf("#ffffff", {.pattern = Pat::None, .rough = .7, .emit = .5, .map = splashTex(), .blend = Blend::Alpha, .depthWrite = false, .offset = -1, .key = "splash"}), {-21.3, 1.25, 0.4});
+  auto def = addP(w, "bar_def", {-19.5, 0, 2.6}, 1.7, 0.4);
+  auto keep = addP(w, "bar_keep", {-19.3, 0, -1.6}, 1.5, 0.4);
+  def->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"});
+  keep->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"});
+  N gold = orbNode({-19.8, 1.5, 0.5}, "#ffd36a", 0.28);
+  w.add(gold);
+  N b1 = ballNode();
+  b1->pos = {-19.8, 1.5, 0.5};
+  b1->scl = {2.4, 2.4, 2.4};
+  b1->visible = false;
+  w.add(b1);
+  N b2 = ballNode();
+  b2->pos = {-19.8, 1.5, 0.5};
+  b2->scl = {2.4, 2.4, 2.4};
+  b2->visible = false;
+  w.add(b2);
+  N splash = mesh(planeGeo(1.2, 1.2), surf("#ffffff", {.pattern = Pat::None, .rough = .7, .emit = .5, .map = splashTex(), .blend = Blend::Alpha, .depthWrite = false, .offset = -1, .key = "splash"}), {-19.8, 1.5, 0.5});
   splash->rot = euler(0, PI / 2, 0);
   splash->cast = false;
   splash->visible = false;
-  N two = mesh(planeGeo(1.7, 2.1), surf("#ffffff", {.pattern = Pat::None, .rough = .4, .emit = .9, .map = numberTex("2", "#f7c948"), .blend = Blend::Alpha, .depthWrite = false, .offset = -1, .key = "num2"}), {-21.28, 1.3, 0.4});
-  two->rot = euler(0, PI / 2, 0);
-  two->cast = false;
-  two->visible = false;
-  w.add(one);
   w.add(splash);
-  w.add(two);
+  auto star = std::make_shared<Star>(7, true, "#fff2c8");
+  w.add(star->node);
   w.tick([=](double t, World& q) {
     q.flash = std::max(q.flash, 0.7 * flashAt(t, 0.72));
-    one->visible = t < 0.72;
-    splash->visible = t > 0.7 && t < 1.5;
-    double ss = track({{0.7, 0.0}, {0.85, 1.3}, {1.05, 1.0}}, t);
+    double pulse = 1.0 + 0.06 * std::sin(4 * t);
+    gold->scl = {pulse, pulse, pulse};
+    bool split = t >= 0.72;
+    gold->visible = !split;
+    splash->visible = t > 0.7 && t < 1.35;
+    double ss = track({{0.7, 0.0}, {0.85, 1.25}, {1.05, 1.0}}, t);
     splash->scl = {ss, ss, 1};
-    two->visible = t > 0.9;
-    double ts = track({{0.9, 0.0}, {1.15, 1.3}, {1.35, 1.0}}, t);
-    two->scl = {ts, ts, 1};
+    double u = clamp((t - 0.72) / 0.45, 0, 1);
+    double ease = u * u * (3 - 2 * u);
+    b1->visible = split;
+    b2->visible = split;
+    b1->pos = {-19.8 + ease * 0.9, 1.5 + ease * 0.35, 0.5 + ease * 0.75};
+    b2->pos = {-19.8 - ease * 0.9, 1.5 - ease * 0.1, 0.5 - ease * 0.75};
   });
+  w.lateTick([=](double t, World& q) { star->show(flashAt(t, 0.72), {-19.8, 1.5, 0.5}, 0.55, q); });
   crowdBob(w, st, 0.6);
-  w.camera = cameraPath({{.t = 0, .p = {-17.3, 1.35, 3.4}, .look = vec3{-21.1, 1.25, 0.3}, .fov = 60, .creep = 0.08}});
+  def->live(w); keep->live(w);
+  w.camera = cameraPath({{.t = 0, .p = {-16, 1.7, 4.6}, .look = vec3{-19.8, 1.4, 0.5}, .fov = 62, .creep = 0.08}});
   return st.w;
 }
 
@@ -1223,16 +1241,16 @@ std::shared_ptr<World> slyPlanShot() {
   crowdBob(w, st, 0.5);
   coach->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {0.2, 2.0, 2.5}, .look = vec3{-0.2, 1.95, -1.2}, .fov = 58},
-      {.t = 1.15, .p = {-1.0, 1.85, 3.4}, .look = vec3{-1.3, 1.7, -0.5}, .fov = 62, .move = 0.5, .ease = "soft", .creep = 0.04}});
+      {.t = 0, .p = {0.2, 2.1, 3.6}, .look = vec3{0, 1.9, -1.2}, .fov = 60},
+      {.t = 1.15, .p = {0.2, 2.1, 5.2}, .look = vec3{0, 1.8, -1.2}, .fov = 60, .move = 0.5, .ease = "soft", .creep = 0.04}});
   return st.w;
 }
 
 std::shared_ptr<World> jumpFourTwoShot() {
   St st = stadium({.hs = "2", .as = "2", .hs2 = "4", .as2 = "2", .win = true});
   World& w = *st.w;
-  auto p1 = addP(w, "bar_out1", {-3, 0, -2}, 0.3, 0.4);
-  auto cap = addP(w, "bar_cap", {-1.5, 0, -1.2}, 0.25, 0.4);
+  auto p1 = addP(w, "bar_out1", {-3.8, 0, -2.4}, 0.3, 0.4);
+  auto cap = addP(w, "bar_cap", {-1.2, 0, -0.8}, 0.25, 0.4);
   p1->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"});
   cap->key({.t = 0, .dur = 0, .face = "stern", .pose = "hipsHands"}).blink({0.7});
   flipBoards(w, st, 0.45, 0.65);
@@ -1244,8 +1262,8 @@ std::shared_ptr<World> jumpFourTwoShot() {
   crowdBob(w, st, 1.4, 0.5, 0.2);
   p1->live(w); cap->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {0.5, 4.2, -8.5}, .look = vec3{0, 9.6, -18.5}, .fov = 62},
-      {.t = 1.0, .p = {0.3, 6.5, -12}, .look = vec3{0, 9.4, -18.5}, .fov = 50, .move = 0.5, .ease = "soft", .creep = 0.05}});
+      {.t = 0, .p = {0.2, 4.8, -6.5}, .look = vec3{0, 8.2, -18.5}, .fov = 68},
+      {.t = 1.0, .p = {0.2, 5.2, -8}, .look = vec3{0, 7.8, -18.5}, .fov = 66, .move = 0.5, .ease = "soft", .creep = 0.05}});
   return st.w;
 }
 
@@ -1254,28 +1272,28 @@ std::shared_ptr<World> grenadaIdeaShot() {
   World& w = *st.w;
   Mat wood = surf("#4a2c22", {.pattern = Pat::Planks, .w = 1.2, .h = .2, .rough = .6});
   N set = group();
-  set->add(box({3.0, .12, .8}, {6, .5, 7.5}, wood, {.r = .02}));
-  for (double dx : {-1.3, 1.3}) set->add(box({.1, .44, .7}, {6 + dx, .22, 7.5}, wood));
+  set->add(box({3.4, .12, .8}, {5.15, .5, 7.5}, wood, {.r = .02}));
+  for (double dx : {-1.5, 1.5}) set->add(box({.1, .44, .7}, {5.15 + dx, .22, 7.5}, wood));
   w.add(bake(set));
-  auto s1 = addP(w, "gre_out1", {5.3, .5, 7.5}, -0.35, 0.3, true);
-  auto s2 = addP(w, "gre_out2", {6.5, .5, 7.5}, -0.3, 0.3, true);
+  auto s1 = addP(w, "gre_out1", {4.4, .56, 7.5}, -0.35, 0.3, true);
+  auto s2 = addP(w, "gre_out2", {5.9, .56, 7.5}, -0.3, 0.3, true);
   s1->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "driveFront"});
   s2->key({.t = 0, .dur = 0, .face = "notice", .pose = "driveFront"}).blink({0.8});
-  auto coach = addP(w, "gre_coach", {7.8, 0, 6.9}, -0.4, 0.4);
+  auto coach = addP(w, "gre_coach", {7.3, 0, 7.2}, -0.4, 0.4);
   coach->key({.t = 0, .dur = 0, .face = "deadpan", .pose = "pockets"})
         .key({.t = 0.5, .dur = 0.08, .face = "surprised", .pop = 1})
         .key({.t = 1.1, .dur = 0.14, .face = "happy", .pose = "point", .yaw = -0.5, .talk = "shout"})
         .key({.t = 1.8, .dur = 0.12, .talk = "off"});
-  N bulb = orbNode({7.8, 2.42, 6.9}, "#ffe95e", 0.16);
+  N bulb = orbNode({7.3, 2.42, 7.2}, "#ffe95e", 0.16);
   bulb->visible = false;
   w.add(bulb);
   auto star = std::make_shared<Star>(7, true, "#fff2c8");
   w.add(star->node);
   w.tick([=](double t, World& q) { bulb->visible = t > 0.55; });
-  w.lateTick([=](double t, World& q) { star->show(flashAt(t, 0.58), {7.8, 2.42, 6.9}, 0.4, q); });
+  w.lateTick([=](double t, World& q) { star->show(flashAt(t, 0.58), {7.3, 2.42, 7.2}, 0.4, q); });
   crowdBob(w, st, 0.7);
   s1->live(w); s2->live(w); coach->live(w);
-  w.camera = cameraPath({{.t = 0, .p = {5.2, 1.45, 9.8}, .look = vec3{7.0, 1.4, 7.0}, .fov = 60, .creep = 0.06}});
+  w.camera = cameraPath({{.t = 0, .p = {5.9, 1.6, 12.8}, .look = vec3{5.9, 1.25, 7.3}, .fov = 60, .creep = 0.06}});
   return st.w;
 }
 
@@ -1285,20 +1303,24 @@ std::shared_ptr<World> splitRunShot() {
   N ball = ballNode();
   ball->pos = {0, 0.11, 0};
   w.add(ball);
-  auto g1 = addP(w, "gre_stk", {-2, 0, 3}, -1.49, 0.35);
-  auto g2 = addP(w, "gre_out1", {-3, 0, -3}, -1.42, 0.35);
-  auto g3 = addP(w, "gre_out2", {4, 0, -3}, 1.67, 0.35);
-  auto g4 = addP(w, "gre_keep", {5, 0, 3}, 1.6, 0.35);
-  g1->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.2, .ease = "linear", .at = vec3{-14, 0, 4}, .walk = 1});
-  g2->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.25, .ease = "linear", .at = vec3{-13, 0, -4}, .walk = 1});
-  g3->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.2, .ease = "linear", .at = vec3{14, 0, -4}, .walk = 1});
-  g4->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.25, .ease = "linear", .at = vec3{15, 0, 4}, .walk = 1});
+  auto g1 = addP(w, "gre_stk", {-1, 0, 2.5}, -1.49, 0.35);
+  auto g2 = addP(w, "gre_out1", {-2, 0, -2.5}, -1.42, 0.35);
+  auto g3 = addP(w, "gre_out2", {2, 0, -2.5}, 1.67, 0.35);
+  auto g4 = addP(w, "gre_keep", {3, 0, 2.5}, 1.6, 0.35);
+  auto b1 = addP(w, "bar_out1", {-1.5, 0, 0}, -1.57, 0.35);
+  auto b2 = addP(w, "bar_out2", {1.5, 0, 0.5}, 1.57, 0.35);
+  g1->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.2, .ease = "linear", .at = vec3{-10, 0, 3.5}, .walk = 1});
+  g2->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.25, .ease = "linear", .at = vec3{-9, 0, -3.5}, .walk = 1});
+  g3->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.2, .ease = "linear", .at = vec3{10, 0, -3.5}, .walk = 1});
+  g4->key({.t = 0, .dur = 0, .face = "notice", .pose = "relaxed"}).key({.t = 0.05, .dur = 1.25, .ease = "linear", .at = vec3{11, 0, 3.5}, .walk = 1});
+  b1->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"});
+  b2->key({.t = 0, .dur = 0, .face = "stern", .pose = "relaxed"});
   crowdBob(w, st, 1.0);
-  g1->live(w); g2->live(w); g3->live(w); g4->live(w);
+  g1->live(w); g2->live(w); g3->live(w); g4->live(w); b1->live(w); b2->live(w);
   w.camera = [=](double t, Camera& c) {
-    c.pos = {1.0 - 0.8 * t, 16.0 - 1.2 * t, 8.5};
+    c.pos = {0.8 - 0.6 * t, 11.5 - 1.0 * t, 5.5};
     c.lookAt({0, 0.3, 0});
-    c.fov = 72;
+    c.fov = 68;
   };
   return st.w;
 }
@@ -1306,9 +1328,9 @@ std::shared_ptr<World> splitRunShot() {
 std::shared_ptr<World> comicSaveShot() {
   St st = stadium({.hs = "2", .as = "2"});
   World& w = *st.w;
-  auto stk = addP(w, "gre_stk", {17.5, 0, 2.0}, 1.35, 0.4);
-  auto def = addP(w, "bar_out2", {19.0, 0, 1.6}, -1.4, 0.4);
-  auto keep = addP(w, "gre_keep", {19.4, 0, -0.5}, -1.3, 0.4);
+  auto stk = addP(w, "gre_stk", {17.0, 0, 2.6}, 1.35, 0.4);
+  auto def = addP(w, "bar_out2", {19.0, 0, 2.0}, -1.4, 0.4);
+  auto keep = addP(w, "gre_keep", {19.4, 0, -1.2}, -1.3, 0.4);
   N ball = ballNode();
   ball->pos = {17.2, 0.11, 1.8};
   w.add(ball);
@@ -1332,7 +1354,7 @@ std::shared_ptr<World> comicSaveShot() {
   });
   crowdBob(w, st, 0.9, 0.85, 0.15);
   stk->live(w); def->live(w); keep->live(w);
-  w.camera = cameraPath({{.t = 0, .p = {15.5, 0.6, 5.5}, .look = vec3{18.8, 1.0, 1.6}, .fov = 64, .creep = 0.05}});
+  w.camera = cameraPath({{.t = 0, .p = {15.0, 1.0, 5.0}, .look = vec3{18.0, 1.3, 1.2}, .fov = 66, .creep = 0.05}});
   return st.w;
 }
 
@@ -1343,40 +1365,40 @@ std::shared_ptr<World> bothGoalsShot() {
   ball->pos = {0.11, 0.11, 0};
   w.add(ball);
   const char* defNames[] = {"bar_def", "bar_cap", "bar_out1", "bar_out2", "bar_keep"};
-  const double dz[] = {-2.4, -1.2, 0, 1.2, 2.4};
+  const double dz[] = {-3.2, -1.6, 0, 1.6, 3.2};
   const char* defFaces[] = {"stern", "stern", "nervous", "stern", "notice"};
   for (int i = 0; i < 5; i++) {
-    auto a = addP(w, defNames[i], {-16.8, 0, dz[i]}, 1.57, 0.3);
+    auto a = addP(w, defNames[i], {-7, 0, dz[i]}, 1.57, 0.3);
     a->key({.t = 0, .dur = 0, .face = defFaces[i], .pose = i == 2 ? "brace" : "relaxed"});
     a->key({.t = 0.8, .dur = 0.2, .tilt = 2});
     a->blink({0.4 + i * 0.13});
     a->live(w);
   }
   for (int i = 0; i < 5; i++) {
-    auto a = addP(w, defNames[i], {17.3, 0, dz[i] + 0.6}, -1.57, 0.3);
+    auto a = addP(w, defNames[i], {8, 0, dz[i] + 0.6}, -1.57, 0.3);
     a->key({.t = 0, .dur = 0, .face = "stern", .pose = i % 2 ? "hipsHands" : "relaxed"});
     a->blink({0.5 + i * 0.11});
     a->live(w);
   }
-  auto g1 = addP(w, "gre_out1", {0.5, 0, -1}, 0.2, 0.4);
-  auto g2 = addP(w, "gre_stk", {2, 0, 0.5}, 0.4, 0.4);
+  auto g1 = addP(w, "gre_out1", {-0.5, 0, -1.5}, 0.2, 0.4);
+  auto g2 = addP(w, "gre_stk", {1.8, 0, 0.8}, 0.4, 0.4);
   g1->key({.t = 0, .dur = 0, .face = "suspicious", .pose = "relaxed"}).key({.t = 0.7, .dur = 0.2, .yaw = 0.4});
   g2->key({.t = 0, .dur = 0, .face = "dazed", .pose = "relaxed"}).blink({0.6});
   crowdBob(w, st, 0.8);
   g1->live(w); g2->live(w);
-  w.camera = cameraPath({{.t = 0, .p = {0, 9.5, 14.5}, .look = vec3{0, 1.2, -2}, .roll = 0.02, .fov = 72, .creep = 0.1}});
+  w.camera = cameraPath({{.t = 0, .p = {0, 26, 36}, .look = vec3{0, 0.5, 0}, .roll = 0.02, .fov = 84, .creep = 0.1}});
   return st.w;
 }
 
 std::shared_ptr<World> finaleLoopShot() {
   St st = stadium({.hs = "2", .as = "2", .hs2 = "4", .as2 = "2", .win = true});
   World& w = *st.w;
-  auto shk = addP(w, "bar_out1", {-2, 0, 0.5}, 1.2, 0.4);
-  auto cap = addP(w, "bar_cap", {1.2, 0, 1.6}, 0.3, 0.45);
-  auto p2 = addP(w, "bar_out2", {2.6, 0, 0.8}, 0.35, 0.45);
-  auto def = addP(w, "bar_def", {0.2, 0, 2.4}, 0.2, 0.45);
-  auto g1 = addP(w, "gre_stk", {6, 0, -2}, -0.4, 0.4);
-  auto g2 = addP(w, "gre_out1", {7, 0, -1.2}, -0.5, 0.4);
+  auto shk = addP(w, "bar_out1", {-2.8, 0, 0.5}, 1.2, 0.4);
+  auto cap = addP(w, "bar_cap", {0.6, 0, 1.8}, 0.3, 0.45);
+  auto p2 = addP(w, "bar_out2", {3.0, 0, 0.8}, 0.35, 0.45);
+  auto def = addP(w, "bar_def", {-0.4, 0, 2.8}, 0.2, 0.45);
+  auto g1 = addP(w, "gre_stk", {6.2, 0, -2.4}, -0.4, 0.4);
+  auto g2 = addP(w, "gre_out1", {7.6, 0, -1.0}, -0.5, 0.4);
   N ball = ballNode();
   ball->pos = {-1.6, 0.11, 0.4};
   w.add(ball);
@@ -1430,8 +1452,8 @@ std::shared_ptr<World> finaleLoopShot() {
   crowdBob(w, st, 2.2, 0.6, 0.3);
   shk->live(w); cap->live(w); p2->live(w); def->live(w); g1->live(w); g2->live(w); tDef->live(w); tKeep->live(w);
   w.camera = cameraPath({
-      {.t = 0, .p = {-6, 1.6, 8}, .look = vec3{-1, 1.2, 0}, .fov = 68},
-      {.t = 0.9, .p = {3.5, 2.0, 7.5}, .look = vec3{-1, 4.5, -12}, .fov = 70, .move = 0.8, .ease = "soft"},
+      {.t = 0, .p = {-2, 2.2, 10}, .look = vec3{0, 1.3, 0}, .fov = 68},
+      {.t = 0.9, .p = {1.5, 2.4, 9}, .look = vec3{0, 4.0, -10}, .fov = 70, .move = 0.8, .ease = "soft"},
       {.t = 2.35, .p = {-14.2, 1.05, 5.4}, .look = vec3{-18.4, 1.05, 0.8}, .fov = 62, .move = 0.05, .ease = "snap"}});
   return st.w;
 }
