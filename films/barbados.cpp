@@ -370,6 +370,8 @@ static std::string crowdCol(double coord, int seed, int tier, int flipBands) {
 St stadium(const FieldOpt& o) {
   St s;
   s.w = std::make_shared<World>("night");
+  // Flash is a per-frame effect; clear it before the shot's event ticks add their pulses.
+  s.w->tick([](double, World& q) { q.flash = 0; });
   Look& L = s.w->look;
   L.expo = 1.08; L.bloom = .28; L.bloomAt = 2.4; L.vig = .22; L.sat = 1.12;
   breathe(*s.w, {.place = "city", .time = "night", .weather = "clear", .strength = .35});
@@ -420,7 +422,7 @@ St stadium(const FieldOpt& o) {
   // goal frames
   for (double e : {-1.0, 1.0}) {
     for (double z : {-3.0, 3.0}) set->add(mesh(cylinderGeo(.07, .07, 2.25, 10), white, {e * 20, 1.125, z}));
-    set->add(box({6.3, .14, .14}, {e * 20, 2.25, 0}, white, {.r = .04}));
+    set->add(box({.14, .14, 6.3}, {e * 20, 2.25, 0}, white, {.r = .04}));
     for (double z : {-3.0, 3.0}) set->add(bar({e * 20, 2.25, z}, {e * 21.7, 1.95, z}, .05, white, true));
   }
   // corner flags
@@ -478,7 +480,7 @@ St stadium(const FieldOpt& o) {
     N back = mesh(planeGeo(6.4, 2.2), netM, {e * 21.62, 1.1, 0});
     back->rot = quat::axis({0, 1, 0}, e > 0 ? -PI / 2 : PI / 2);
     back->cast = false;
-    N top = mesh(planeGeo(6.4, 1.75), netM, {e * 20.85, 2.24, 0});
+    N top = mesh(planeGeo(1.75, 6.4), netM, {e * 20.85, 2.24, 0});
     top->rot = quat::axis({1, 0, 0}, -PI / 2 + e * 0.14);
     top->cast = false;
     N sideA = mesh(planeGeo(1.7, 2.2), netM, {e * 20.85, 1.1, 3.0});
