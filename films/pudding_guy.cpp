@@ -244,7 +244,7 @@ std::shared_ptr<World> scene(int id) {
       placard(set,"$0.25 = 1,000 MI",{0,3.9,-5.55},3.6,.85,"#f3d458");
     } else {
       for(int i=0;i<10;i++) set->add(pudding({-2.0+i*.44,.82,-.1},.83));
-      placard(set,"10 FOR $2.50",{0,3.7,-5.55},4.5,.95,"#f1d14d");
+      placard(set,"10 FOR $2.50",{0,3.0,-5.55},4.5,.95,"#f1d14d");
     }
   }
   if(id==22) {
